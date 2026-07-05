@@ -1,14 +1,75 @@
 # OwlSat Radiation Survival — Findings & Reference Summary
-###### Courtesy of Opus 4.8
 
 *Synthesis of the radiation literature in `radpapers/`, written to answer the questions in
 [`radiation-papers.md`](radiation-papers.md). Searchable by component, effect, and question.
-Last updated 2026-06-22.*
+Last updated 2026-07-05.*
 
-> **How to read this doc.** Part 1 is a TL;DR with direct answers to every question in the brief.
-> Part 2 is the supporting detail (environment, per-component, mitigation, rules of thumb). Part 3
-> summarizes each source paper so you can grep for a number and find where it came from. Part 4 is
-> the "read these next" shortlist.
+> **How to read this doc.** Part 0 is a glossary of the key terms. Part 1 is a TL;DR with direct
+> answers to every question in the brief. Part 2 is the supporting detail (environment,
+> per-component, mitigation, rules of thumb). Part 3 summarizes each source paper so you can grep
+> for a number and find where it came from. Part 4 is the "read these next" shortlist.
+
+> **Project constraints that shape every answer below** (from the brief): university budget + some
+> connections, but **no beam-test access and no custom fab**; a preference for **hobbyist-accessible
+> parts** (except unavoidably-restricted ones like an unlocked GPS); and an explicit goal to
+> **contribute COTS-CubeSat design data** back to the community. Consequence: "just beam-test it" is
+> *not* on the table for you. Your practical toolkit for any part is (1) **find existing published
+> data** — the NASA NEPP radiation database (<https://nepp.nasa.gov/radhome/raddatabase/raddatabase.html>),
+> the Goddard/JPL compendia here, ESA, and vendor SEE reports; (2) **lean on flight heritage**;
+> (3) **protect / derate / calibrate** parts you can't characterize; and (4) treat an undocumented
+> part you fly-and-monitor as a *characterization opportunity* that serves your contribution goal.
+> This reframes the "no data" answers throughout — see especially the ADC/PGA and "no-heritage part"
+> questions.
+
+---
+
+## Part 0 — Key terms (glossary)
+
+Radiation x-axis and cross-section first — everything else is measured against these.
+
+- **LET (Linear Energy Transfer)** — how much ionizing energy a particle deposits per unit path
+  length in silicon, in **MeV·cm²/mg**. It is the "how hard does this ion hit" axis for *single-event*
+  effects. Heavier ions and certain angles = higher LET. The GCR/trapped spectrum in LEO extends to
+  roughly LET ≈ 60–80 before flux becomes negligible, which is why a part immune above that LET is
+  treated as effectively SEE-immune.
+- **LET_th (threshold LET)** — the *lowest* LET that can trigger a given effect in a part. **The single
+  most useful SEE number.** High LET_th = hard to upset/latch. Rough reading for a LEO CubeSat:
+  LET_th ≥ ~60–80 ≈ effectively immune; LET_th ≈ 15–40 = manageable with mitigation; LET_th < ~15 =
+  a real concern. Always paired with a cross-section.
+- **Cross-section (σ)** — the effective "target area" for an effect, in **cm²/device** (or **cm²/bit**
+  for memories). Measured as (events observed) ÷ (particle fluence). Multiply **σ × particle flux =
+  event rate**. It rises with LET and flattens at a **saturation cross-section (σ_sat)**. LET_th tells
+  you *whether* a part reacts; σ tells you *how often*.
+- **SEU (Single-Event Upset)** — a single particle flips a stored bit (SRAM cell, register, flip-flop)
+  or the output state of a logic element. **Non-destructive and recoverable** (rewrite/scrub/reset).
+  The bread-and-butter event you handle in software. A flip in *multiple* adjacent bits from one strike
+  is a **MBU (Multi-Bit Upset)** — matters because it can defeat single-bit ECC.
+- **SEL (Single-Event Latchup)** — a strike triggers a parasitic PNPN (SCR) structure into a
+  low-impedance latched state that shorts power to ground. **Potentially destructive** (thermal
+  runaway / electromigration) and **not clearable by reset — only by removing power.** This is the
+  event your ADM1176/eFuse/PMOS architecture exists to catch. Characterized by its own LET_th and by
+  the **latch/holding current**.
+- **SEFI (Single-Event Functional Interrupt)** — an upset in a *control* register or state machine that
+  puts the whole device into a wrong mode / hang (not just one data bit). Usually needs a reset or
+  power-cycle to clear. This is why a watchdog matters even with RAM ECC.
+- **SEB (Single-Event Burnout)** — in a power device (esp. power MOSFET) in the OFF state, a high-LET
+  strike turns on a parasitic BJT and, above a drain-voltage threshold, drives destructive current →
+  the part burns out. **Destructive.** Mitigated by **derating V_DS** well below the rated value.
+- **SEGR (Single-Event Gate Rupture)** — a strike through a power-MOSFET gate region drives the
+  gate-oxide field past breakdown and **ruptures the gate oxide.** **Destructive.** Also mitigated by
+  derating (both V_DS and V_GS). SEB and SEGR are the two destructive power-MOSFET failure modes — see
+  the BJT-vs-MOSFET rule of thumb.
+- **TID (Total Ionizing Dose)** — cumulative absorbed dose over the mission, in **krad(Si)**. Causes
+  *gradual* parametric drift (leakage, bias-current, threshold, gain) and eventual functional failure.
+  Rate- and bias-dependent (**ELDRS** = Enhanced Low-Dose-Rate Sensitivity: some bipolar parts degrade
+  *worse* at the low dose rates you actually see in orbit). This is what threatens the EUV analog
+  front-end, not the digital parts.
+- **DDD (Displacement Damage Dose)** — lattice damage from particles knocking atoms out of place
+  (mostly protons/neutrons), degrading minority-carrier devices (bipolar, optocouplers, photodiodes,
+  LEDs). Relevant to your EUV *photodiodes* and any bipolar analog, less so to CMOS.
+- **SET (Single-Event Transient)** — a transient voltage/current glitch from a strike in analog or
+  combinational logic that can propagate as a wrong sample. Recoverable; mitigated by filtering /
+  averaging / added load capacitance.
 
 ---
 
@@ -121,9 +182,13 @@ Assume the generic COTS floor and **test or protect, don't trust**:
   usually much more (100 krad → Mrad), older/bipolar/large-geometry parts can fail **<5–30 krad**, and
   **EUV/precision-analog and power-management parts are the ones that fail low** (see analog section).
 - SEE: unknown LET_th — must assume it *can* latch. Put it behind a current limiter / switchable rail.
-- This is exactly the population your ADM1176 + PMOS architecture exists to protect. For an unknown part in
-  a critical slot, either (a) beam-test it, (b) pick a part with data, or (c) make its rail independently
-  power-cyclable and current-limited.
+- This is exactly the population your ADM1176/eFuse + PMOS architecture exists to protect. Since you
+  **can't beam-test**, the order of preference for a critical slot is: (a) **pick the part that already
+  has data** (search NEPP / the compendia here first — this is why part selection is your main lever);
+  (b) if you must use an undocumented part, **make its rail independently current-limited and
+  power-cyclable** so a latch is survivable, and **derate/calibrate** for TID; (c) treat flying it with
+  good telemetry as a **characterization opportunity** — logging its in-orbit behavior is exactly the
+  COTS data your project set out to contribute.
 
 ### Q: EUV precision-analog subsystem (nA currents, sub-pA resolution) — does radiation drift bias/leakage? Can we compensate?
 
@@ -157,7 +222,46 @@ Assume the generic COTS floor and **test or protect, don't trust**:
 the ADC's main risk is SET glitches on conversions (mitigate by averaging/median-filtering multiple
 conversions) and TID INL/offset drift (caught by the same dark/reference calibration).
 
-### Q: Is our SEL mitigation strategy sound?
+### Q: How should we choose the ADC and PGA? (AD1671 has NASA data but parallel; ADS7828 is I²C + AMSAT LTM-1 heritage but no data)
+
+**This is a "quantified data vs. convenience+heritage" trade, and for *this* subsystem it tilts toward
+the I²C/heritage part — because the ADC's dominant radiation risk (TID drift) is the one your
+calibration already cancels, and the risk that data *would* protect you from (destructive SEE) is
+better handled by protection than by the AD1671's numbers.** Reasoning:
+
+- **TID drift in the ADC/PGA is a solved problem here.** Offset, gain, and INL drift with dose are
+  exactly what the **dark/zero + injected-reference calibration** (from the EUV question above) removes.
+  So the AD1671's TID data, while nice to have, buys you little that calibration doesn't already give —
+  and the ADS7828's *lack* of TID data is correspondingly low-stakes. (This is different from the
+  front-end op-amp/mux, where leakage drift hits the signal *before* the ADC and part selection genuinely
+  matters.)
+- **The risk that matters for the ADC is destructive/hang SEE (SEL, SEFI), and neither part is
+  documented against it in your corpus** — so you protect rather than trust: put the ADC on a
+  current-limited, power-cyclable rail (you're doing this subsystem-wide anyway).
+- **The interface is the real reliability discriminator, and it cuts *against* I²C:** an SEFI/latch on any
+  I²C device can **hang the shared bus** (SDA/SCL held low, stuck clock-stretch) and take out *every*
+  device on it — a well-known CubeSat failure mode. A parallel interface (AD1671) is point-to-point and
+  isolated. **If you pick the I²C ADS7828, you must design I²C bus recovery**: ability to power-cycle the
+  device (your PMOS/eFuse switch does this), a bus-clear/GPIO-bit-bang recovery routine, bus timeout
+  detection, and ideally isolating critical I²C devices onto separate buses/segments. With that in place
+  the I²C risk is manageable.
+- **The parallel AD1671 costs you** pin count, board complexity, higher power, and it's an older, pricier,
+  less **hobbyist-accessible** part — which cuts against your project's stated accessibility goal. The
+  ADS7828 is cheap, low-power, I²C-simple, and already flew on **AMSAT LTM-1** (real heritage).
+- **Resolution note (not radiation):** both are ~12-bit. Sub-pA-on-nA dynamic range is carried by the
+  **PGA gain-ranging + dark calibration**, not by ADC bits alone — so 12-bit + a good PGA is workable,
+  but confirm your gain steps give enough resolution *within* each range; if not, consider a higher-bit
+  ADC regardless of interface.
+
+**Recommendation:** default to the **ADS7828** (accessibility + heritage + I²C simplicity, TID handled by
+calibration) **provided you implement I²C bus-recovery + per-device power-cycle**; choose the **AD1671**
+only if you specifically want the isolated parallel bus for reliability or need its conversion
+speed/characterized behavior and can absorb the pins/power/cost. Either way, protect the rail and rely on
+dark/reference calibration for drift. Whichever you fly, **log its behavior — the ADS7828 in particular has
+no public rad data, so characterizing it in orbit directly serves your contribution goal.** Cross-check
+both against the **NEPP database** before finalizing.
+
+### Q: Is our SEL mitigation strategy sound? (incl. TPS259621 eFuse vs ADM1176 per subsystem)
 
 **Yes — it is well-aligned with the literature and with proven CubeSat practice. Specific notes:**
 - **Detect-and-power-cycle is the textbook COTS-SEL mitigation.** TI handbook §4.6: when SEL-free parts
@@ -173,6 +277,24 @@ conversions) and TID INL/offset drift (caught by the same dark/reference calibra
   watchdog+limiter that can restart the whole bus, (3) per-subsystem ADM1176 + RP2350-controlled PMOS
   switches for independent power-cycling. This gives you both whole-system and surgical recovery, plus a
   non-software safety net. ADM1176 flight heritage on PyCubed is a plus.
+- **TPS259621 eFuse vs ADM1176+PMOS for the per-subsystem stage — the eFuse is a genuinely good fit for
+  SEL, and arguably better for the *protection* job.** An eFuse integrates the pass-FET, an adjustable
+  current limit, and a **fast (~microsecond) hardware overcurrent response with latch-off** into one part —
+  which is exactly the "trip fast to avoid latent EM damage" behavior TI §4.6 calls for, and it does it in
+  hardware without waiting on a software poll. Its EN pin gives the RP2350 the same power-cycle/switch
+  control your PMOS provides, so **one eFuse can replace the ADM1176-monitor + discrete PMOS switch** for a
+  subsystem. Trade-offs to weigh:
+  - **Telemetry:** the ADM1176 gives you calibrated I²C **current/voltage measurement** (useful for power
+    budgeting and trend/health monitoring); a bare eFuse mainly *protects*. Pick a TPS2596 variant with the
+    analog **IMON** current-monitor output if you want current telemetry, or keep ADM1176 on rails where you
+    want measurement and use eFuses where you just want fast protection + switching.
+  - **The eFuse is itself an undocumented-in-radiation COTS power part** — it contains its own FET that could
+    in principle SEL/SEB. It runs at modest bus voltage (derate it), and it's simple, but don't treat it as
+    a rad-hard element; it's a COTS part protecting other COTS parts. Confirm its retry behavior is
+    **latch-off (not auto-retry)** so a latched load stays off until the RP2350 commands a clean restart.
+  - **Reasonable hybrid:** ADM1176 for main-bus + measurement rails; **TPS259621 eFuses for per-subsystem
+    fast protection + switching** (they subsume the PMOS switch). This keeps the fast hardware trip and the
+    surgical power-cycle while trimming part count.
 - **Set trip thresholds from real SEL currents** (next question) with margin above each rail's true max
   operating current. Lower normal operating current ⇒ easier/cleaner SEL discrimination (another reason the
   50 mA Avalanche MRAM helps).
@@ -232,6 +354,17 @@ Smaller, lower-current loads give you better SEL contrast.
 - **Power MOSFETs: derate V_DS hard.** SEB/SEGR thresholds are well below rated V_DS; trench-gate MOSFETs
   tolerate more than planar, and safe |V_DS| drops as |V_GS| rises (Trench-Gate MOSFET paper; TI §4.7).
   Pick switching FETs with generous voltage margin.
+- **BJT vs MOSFET — no blanket winner; it depends on the effect:**
+  - *Destructive single-event (power switching):* **BJTs are generally more robust than power MOSFETs.** A
+    BJT has **no gate oxide, so no SEGR**, and it is less prone to the regenerative SEB that plagues
+    vertical DMOS (TI §4.7 frames SEB/SEGR almost entirely around power MOSFETs). If a switching element
+    sits at meaningful voltage and you can't get SEE data, a BJT (or a hard-derated MOSFET) is the safer bet.
+  - *TID:* the opposite lean — **bipolar is often *more* TID-sensitive**, degrading via gain (β) loss and
+    **ELDRS** (worse at orbital low dose rates), while MOS degrades via threshold shift / NMOS edge leakage.
+    Modern thin-oxide CMOS usually has strong TID; large-geometry classic bipolar can be weak.
+  - *Displacement damage (DDD):* bipolar (minority-carrier) is **more sensitive** than MOS.
+  - Net: prefer **BJT for destructive-SEE-critical power switching**; prefer **CMOS/MOS where TID or DDD
+    dominates**; and for signal-level parts, judge by the specific part's data, not the device type.
 - **Bigger load capacitance suppresses analog SET amplitude/width** (TI Fig 5-13: LM117 SET amplitude drops
   sharply with added output cap). Cheap SET mitigation on regulators/references: add output capacitance.
 - **MBU rate ≈ 5–15% of SBU rate** for commercial SRAM/DRAM (TI §4.5/§6.5) — matters for choosing ECC
@@ -293,6 +426,31 @@ No exact per-bit number exists in this corpus specifically for RP2350 SRAM, but 
 real risks for you are (1) SEL on an unprotected/under-protected rail, and (2) TID/leakage drift in the EUV
 analog front-end. Everything else is largely covered by scrub + watchdog + current-limit.**
 
+### Q: Is there a way to determine a part's likely process node?
+
+Node matters because it predicts behavior: smaller nodes generally have **better TID** (thinner gate oxide,
+STI vs LOCOS — TI §5.1) but are **more SEU-prone** and, **below ~90 nm, more SEL-prone without guard rings**
+(TI §5.2). You rarely get it stamped on the datasheet, but you can triangulate it — best (cheapest) methods
+first:
+
+1. **Core-supply voltage is the most accessible proxy.** Lower core V ⇒ smaller node. Rough map:
+   3.3 V core ⇒ ≥350 nm; 1.8 V ⇒ ~180–130 nm; 1.2 V ⇒ ~90–65 nm; 1.0–1.1 V ⇒ ~40 nm and below. (RP2350's
+   ~1.1 V core is consistent with its publicly-known **TSMC 40 nm**.) Read the core rail off the datasheet.
+2. **Vendor/foundry disclosure and product briefs** — sometimes stated outright, or inferable from the
+   foundry the vendor uses for that product line. **Your university connections help here** — a direct
+   question to the manufacturer/FAE is often the fastest route and doesn't need a lab.
+3. **Release date + performance class** — a part's introduction year and its clock/density place it on the
+   industry node roadmap for that product category.
+4. **Published die-shot / decap analyses** — TechInsights/ChipWorks-style reports and the hobbyist decap
+   community sometimes measure feature size directly; search for the specific die.
+5. **Decap + microscopy yourself** (destructive) — measure feature size under a microscope. Feasible with a
+   university lab if a node number is critical and nothing else yields it; costs you a part.
+
+Caveats: a single "node" can span multiple oxide thicknesses (a chip often mixes a thin-oxide core with
+thicker-oxide I/O/high-voltage modules — TI §5.1), and process ≠ destiny for radiation (two parts on the
+same node can differ widely — TI Ch.5). Use node as a **prior**, then defer to actual part data where it
+exists.
+
 ---
 
 ## Part 2 — Supporting detail
@@ -334,7 +492,9 @@ to suppress SETs; put loads behind current limiters; add solar-input PMOS cutoff
 - [x] System-level ADM1176 current limiter (flight heritage).
 - [x] Discrete hardware watchdog + current limiter (NyanSat) — software-independent backstop. **Keep this;
       it covers the latency gap where software polling is too slow.**
-- [x] Per-subsystem ADM1176 + RP2350-controlled PMOS switch for surgical power-cycling.
+- [x] Per-subsystem protection + surgical power-cycling — either ADM1176 + RP2350-controlled PMOS switch,
+      or a **TPS259621 eFuse** (integrates fast trip + pass-FET + EN-pin switching; add IMON variant for
+      current telemetry). Prefer the eFuse where fast hardware protection matters more than measurement.
 - [ ] Verify trip speed is fast enough to avoid latent EM damage (don't rely on slow software poll alone).
 - [ ] Verify a power-cycle drops below SEL **holding voltage** for a defined off-time (full off, not brownout).
 - [ ] Add PMOS cutoff to solar charger inputs (recover latched-but-current-limited chargers).
@@ -447,8 +607,16 @@ EUV front-end.
 9. **Trench-Gate MOSFET SEE** + **ADI Challenges** — when designing power switching and selecting hardened
    analog respectively.
 
+**Primary databases to search before selecting any part (you can't beam-test, so this is your main lever):**
+- **NASA NEPP radiation database** — <https://nepp.nasa.gov/radhome/raddatabase/raddatabase.html> — search
+  here *first* for any candidate part's TID/SEE data (this is where the AD1671-class data lives; check the
+  ADS7828 and TPS259621 here too before finalizing).
+- **ESA/ESCIES radiation data, and vendor SEE reports** (TI/ADI/Microchip publish space-grade SEE summaries).
+
 **Worth chasing down (not in this corpus, referenced by the brief):**
 - **Holliday (NASA) RP2350 + Everspin beam test** — request the actual σ-vs-LET and TID numbers; this is the
   authoritative source for your RP2350 RAM error rate and the Everspin comparison.
 - **maholli GitHub discussion (RP2350 vs SAMD51 / Everspin)** — practical PyCubed-community context.
+- **cavuaerospace OBC reliability article** + **Wikipedia (ionizing radiation in spaceflight / SEU)** — the
+  webpages in the brief; light background/architecture context.
 - **Avalanche AS3016204 vs ASV016204 part/process confirmation** — close the one open MRAM action item.
