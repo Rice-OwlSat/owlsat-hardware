@@ -660,6 +660,22 @@
     [
       "47353b96-9fd2-4259-b519-f93763fd2793",
       "Attitude Control"
+    ],
+    [
+      "24ef5b51-99dd-4493-a6e9-4b5e6e2c4c6f",
+      "I2C Bus Isolator"
+    ],
+    [
+      "e3d028d2-a746-4827-9031-721ebc4b0967",
+      "I2C Bus Isolator1"
+    ],
+    [
+      "b44f85d1-82dc-45da-af37-190093d32bf4",
+      "I2C Bus Isolator2"
+    ],
+    [
+      "2dae4480-0ab0-43b0-9569-8f2ce7ba1a1e",
+      "SPI Isolator"
     ]
   ],
   "text_variables": {}

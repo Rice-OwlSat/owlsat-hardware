@@ -3620,6 +3620,134 @@
 			)
 		)
 	)
+	(wire
+		(pts
+			(xy 72.39 55.88) (xy 67.31 55.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "33c38e8d-6ad2-4f85-bebe-a554c9ea636f")
+	)
+	(wire
+		(pts
+			(xy 72.39 53.34) (xy 67.31 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "94e391c8-5a2a-4d17-b3fb-d820033203e3")
+	)
+	(wire
+		(pts
+			(xy 72.39 50.8) (xy 67.31 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9719f24a-68ee-44f9-af7e-44106d14e9de")
+	)
+	(wire
+		(pts
+			(xy 72.39 58.42) (xy 67.31 58.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e62e6098-a852-40cc-882a-7984f981944e")
+	)
+	(global_label "CIPO_CAN"
+		(shape input)
+		(at 67.31 55.88 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "26b5c77f-272c-4ec3-9eb6-fcd45fda49c3")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 55.1928 55.88 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "SPICLK_CAN"
+		(shape input)
+		(at 67.31 50.8 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "8d282b8e-ab4b-44f0-831e-d49a69c54baa")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 53.0157 50.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "CS_CAN"
+		(shape input)
+		(at 67.31 58.42 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "aee6d55f-505a-49f2-a53d-4d6c0b7eca55")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 57.1886 58.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "COPI_CAN"
+		(shape input)
+		(at 67.31 53.34 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "b811dee0-195e-42f8-9658-1ac9ac05b8a7")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 55.1928 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
 	(symbol
 		(lib_id "Interface_CAN_LIN:MCP25625x-x-ML")
 		(at 36.83 50.8 0)

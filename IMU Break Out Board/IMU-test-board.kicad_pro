@@ -675,7 +675,7 @@
         "uuid": "3ea5a38f-3abe-4456-b6d4-eace866449fb"
       }
     ],
-    "used_designators": "J2,R3,C5,#PWR23-28",
+    "used_designators": "R3,J2,C5,#PWR23-28",
     "variants": []
   },
   "sheets": [

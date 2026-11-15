@@ -38,7 +38,7 @@
 		)
 		(uuid "3ba57c45-b670-481e-966b-360b8694cc03")
 	)
-	(text "Stacking connector,\nUSB-C,\nBattery connector\nSD card??"
+	(text "Stacking connector,\nUSB-C,\nBattery connector"
 		(exclude_from_sim no)
 		(at 51.054 54.102 0)
 		(effects
@@ -72,13 +72,14 @@
 		)
 		(uuid "52176ce8-3776-4b0d-a8ff-da1af144fba7")
 	)
-	(text "I2C bus protection"
+	(text "I2C bus protection\nSPI bus protector"
 		(exclude_from_sim no)
-		(at 34.29 109.22 0)
+		(at 140.462 72.39 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
+			(justify left)
 		)
 		(uuid "741df3a7-efcb-44bf-9642-a88ce54efa8b")
 	)
@@ -92,17 +93,6 @@
 			(justify left)
 		)
 		(uuid "7ff73e98-b900-4d82-b4f2-931189d8f4f1")
-	)
-	(text "Make subcircuits"
-		(exclude_from_sim no)
-		(at 24.13 103.378 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "9b8f6db2-83ed-41f9-b3e4-17f12c5ae27a")
 	)
 	(text "Magnetorquer driver,\nIMU,\nMagnetorquer supply\nconditioning"
 		(exclude_from_sim no)
@@ -126,7 +116,7 @@
 		)
 		(uuid "db37fa7d-a06e-4d06-8307-205dcd447e21")
 	)
-	(text "Burn wire drivers\nBattery heater driver?"
+	(text "Burn wire drivers\nBattery heater driver"
 		(exclude_from_sim no)
 		(at 110.871 52.07 0)
 		(effects
@@ -137,18 +127,7 @@
 		)
 		(uuid "e0142052-5bca-4451-90e2-2e692a0fdb7b")
 	)
-	(text "NyanSat uses I2C to SPI ICs, maybe we can make a SPI protector to avoid having another chip"
-		(exclude_from_sim no)
-		(at 16.51 99.314 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "e9d549b2-b3de-4825-a68e-3911caf67e09")
-	)
-	(text "RP2350B and \nsupporting circuitry,\nRTC and backup battery?\nBlinkenlights\nButtons"
+	(text "RP2350B and \nsupporting circuitry,\nBlinkenlights,\nButtons"
 		(exclude_from_sim no)
 		(at 18.288 55.626 0)
 		(effects
@@ -171,8 +150,8 @@
 		(uuid "f4491734-4a80-406f-90bc-3aa25620b8b6")
 	)
 	(sheet
-		(at 24.765 107.315)
-		(size 22.86 10.795)
+		(at 140.335 69.85)
+		(size 22.86 10.16)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
@@ -187,7 +166,7 @@
 		)
 		(uuid "29e7ecbe-dc53-4e23-a49b-56d585a81bfe")
 		(property "Sheetname" "Bus protection"
-			(at 24.765 106.6034 0)
+			(at 140.335 69.1384 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -196,7 +175,7 @@
 			)
 		)
 		(property "Sheetfile" "bus protection.kicad_sch"
-			(at 24.765 118.6946 0)
+			(at 140.335 80.5946 0)
 			(effects
 				(font
 					(size 1.27 1.27)

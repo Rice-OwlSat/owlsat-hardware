@@ -5,4 +5,308 @@
 	(uuid "001055f5-5839-4c34-a6ca-ee1d6730e04c")
 	(paper "A4")
 	(lib_symbols)
+	(sheet
+		(at 92.71 104.14)
+		(size 25.4 13.97)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "24ef5b51-99dd-4493-a6e9-4b5e6e2c4c6f")
+		(property "Sheetname" "I2C Bus Isolator"
+			(at 92.71 103.4284 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "I2C Protector.kicad_sch"
+			(at 92.71 118.6946 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "SCL_cont" input
+			(at 92.71 109.22 180)
+			(uuid "747a7fe8-39c6-41a9-befc-2f986330b27f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "SCL_peri" input
+			(at 118.11 109.22 0)
+			(uuid "4bb563d1-210b-416c-91b2-9d768bb15eea")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "SDA_cont" input
+			(at 92.71 113.03 180)
+			(uuid "9907ba73-68cd-4e79-b959-3ad2a85b3d7b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "SDA_peri" input
+			(at 118.11 113.03 0)
+			(uuid "bd8c627d-3c44-4f5e-b3ec-d79462814b25")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(instances
+			(project "owlsat"
+				(path "/31ba118e-63c6-4589-abeb-d0c379bb13c1/29e7ecbe-dc53-4e23-a49b-56d585a81bfe"
+					(page "12")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 150.495 66.675)
+		(size 19.685 11.43)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "2dae4480-0ab0-43b0-9569-8f2ce7ba1a1e")
+		(property "Sheetname" "SPI Isolator"
+			(at 150.495 65.9634 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "SPIsolator.kicad_sch"
+			(at 150.495 78.6896 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "owlsat"
+				(path "/31ba118e-63c6-4589-abeb-d0c379bb13c1/29e7ecbe-dc53-4e23-a49b-56d585a81bfe"
+					(page "15")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 92.71 62.23)
+		(size 25.4 13.97)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "b44f85d1-82dc-45da-af37-190093d32bf4")
+		(property "Sheetname" "I2C Bus Isolator2"
+			(at 92.71 61.5184 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "I2C Protector.kicad_sch"
+			(at 92.71 76.7846 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "SCL_cont" input
+			(at 92.71 67.31 180)
+			(uuid "955806af-0cb7-44b5-b8d3-637ea8f94f86")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "SCL_peri" input
+			(at 118.11 67.31 0)
+			(uuid "8244bddd-c08c-4d83-8983-5c5e65882245")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "SDA_cont" input
+			(at 92.71 71.12 180)
+			(uuid "49a6185c-0bf1-401e-bf09-55ccf197d93e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "SDA_peri" input
+			(at 118.11 71.12 0)
+			(uuid "47ca7701-418e-4a5c-b34c-64aaaf30c92e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(instances
+			(project "owlsat"
+				(path "/31ba118e-63c6-4589-abeb-d0c379bb13c1/29e7ecbe-dc53-4e23-a49b-56d585a81bfe"
+					(page "14")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 92.71 83.185)
+		(size 25.4 13.97)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "e3d028d2-a746-4827-9031-721ebc4b0967")
+		(property "Sheetname" "I2C Bus Isolator1"
+			(at 92.71 82.4734 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "I2C Protector.kicad_sch"
+			(at 92.71 97.7396 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Field2" ""
+			(at 92.71 83.185 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Field3" ""
+			(at 92.71 83.185 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "SCL_cont" input
+			(at 92.71 88.265 180)
+			(uuid "dabd3b45-1b85-4b1b-a2e8-6b484647a2c0")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "SCL_peri" input
+			(at 118.11 88.265 0)
+			(uuid "55a7dbeb-d209-4e1e-ad21-11dd5e4d6cd6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "SDA_cont" input
+			(at 92.71 92.075 180)
+			(uuid "d6af6a03-33d9-473e-97ae-8354eb97e843")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "SDA_peri" input
+			(at 118.11 92.075 0)
+			(uuid "110f14d2-21a1-4456-bc67-3b44c5b1053f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(instances
+			(project "owlsat"
+				(path "/31ba118e-63c6-4589-abeb-d0c379bb13c1/29e7ecbe-dc53-4e23-a49b-56d585a81bfe"
+					(page "13")
+				)
+			)
+		)
+	)
 )
