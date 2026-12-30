@@ -1,0 +1,21 @@
+[submodule "reference/nyansat"]
+	path = reference/nyansat
+	url = https://github.com/OakwoodEngineering/ObiWanKomputer
+[submodule "reference/pycubed"]
+	path = reference/pycubed
+	url = https://github.com/pycubed/hardware.git
+[submodule "reference/proveskit-fc"]
+	path = reference/proveskit-fc
+	url = https://github.com/proveskit/flight_controller_board
+[submodule "reference/oresat-adcs"]
+	path = reference/oresat-adcs
+	url = https://github.com/oresat/oresat-adcs-hardware
+[submodule "reference/oresat-battery"]
+	path = reference/oresat-battery
+	url = https://github.com/oresat/oresat-battery-hardware
+[submodule "reference/oresat-kicad"]
+	path = reference/oresat-kicad
+	url = https://github.com/oresat/oresat-kicad
+[submodule "reference/oresat-fc"]
+	path = reference/oresat-fc
+	url = https://github.com/oresat/oresat-c3-hardware

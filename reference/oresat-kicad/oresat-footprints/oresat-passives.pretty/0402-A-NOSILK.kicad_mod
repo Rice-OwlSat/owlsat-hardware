@@ -1,0 +1,188 @@
+(footprint "0402-A-NOSILK"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "<b>0402 (metric 1005) loose 'IPC-A' without silkscreen</b>\n<br>In house package for generous spacing based on IPC-7351B.\nThis package is identical to 0402-A, but has its tPlace silkscreen layer removed.")
+	(property "Reference" "REF**"
+		(at -0.9 -0.65 0)
+		(layer "F.SilkS")
+		(uuid "71b47c0f-16c5-414b-89e5-1ebb09891fae")
+		(effects
+			(font
+				(size 0.5 0.5)
+				(thickness 0.125)
+			)
+			(justify left bottom)
+		)
+	)
+	(property "Value" "0402-A-NOSILK"
+		(at -0.9 1.4 0)
+		(layer "F.Fab")
+		(uuid "906dc5bd-b7b8-4e6a-a48a-daa2ee911567")
+		(effects
+			(font
+				(size 0.68 0.68)
+				(thickness 0.12)
+			)
+			(justify left bottom)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "429a2fe4-6f9a-4164-b2a9-70db13e3d29f")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "01557283-51eb-47e2-b1e5-83ade904c896")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -1.095 -0.595)
+		(end -1.095 0.595)
+		(stroke
+			(width 0.01)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "935b190d-05ce-466e-a374-8d36314029c1")
+	)
+	(fp_line
+		(start -1.095 0.595)
+		(end 1.095 0.595)
+		(stroke
+			(width 0.01)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "3130b8f5-bb4a-410c-9d74-51fb92834a19")
+	)
+	(fp_line
+		(start 1.095 -0.595)
+		(end -1.095 -0.595)
+		(stroke
+			(width 0.01)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "9de0e6f7-e28c-416b-a2ed-f697785b11e5")
+	)
+	(fp_line
+		(start 1.095 0.595)
+		(end 1.095 -0.595)
+		(stroke
+			(width 0.01)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "afbc0f3b-6f14-4328-8502-3e492c23cee4")
+	)
+	(fp_line
+		(start -0.525 -0.275)
+		(end 0.525 -0.275)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "dc843b2e-07db-470a-863d-1891a7d9bade")
+	)
+	(fp_line
+		(start -0.525 0.275)
+		(end -0.525 -0.275)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "64175398-1e5a-472d-bd79-22ddcd0c2a1f")
+	)
+	(fp_line
+		(start 0.525 -0.275)
+		(end 0.525 0.275)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "82dce079-c82d-492f-81b6-9242e3928111")
+	)
+	(fp_line
+		(start 0.525 0.275)
+		(end -0.525 0.275)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "7d4ac75f-4481-4427-9cf2-76ed397eed24")
+	)
+	(fp_poly
+		(pts
+			(xy -0.35 0.275) (xy -0.2 0.275) (xy -0.2 -0.275) (xy -0.35 -0.275)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill yes)
+		(layer "F.Fab")
+		(uuid "e0f5aa9f-b6c0-4d2d-974f-4ffe5e1520b4")
+	)
+	(fp_poly
+		(pts
+			(xy 0.2 0.275) (xy 0.35 0.275) (xy 0.35 -0.275) (xy 0.2 -0.275)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill yes)
+		(layer "F.Fab")
+		(uuid "16a86ab5-08c5-4b0d-aedf-390d7441ed73")
+	)
+	(pad "1" smd roundrect
+		(at -0.55 0)
+		(size 0.7 0.8)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.07)
+		(thermal_bridge_angle 0)
+		(uuid "9198ac47-e1b8-4c8c-b63b-3039f3c75e5b")
+	)
+	(pad "2" smd roundrect
+		(at 0.55 0)
+		(size 0.7 0.8)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.07)
+		(thermal_bridge_angle 0)
+		(uuid "3091a984-69b7-4ec3-8422-356b82d51c91")
+	)
+	(embedded_fonts no)
+	(model "C:/Users/Edward/Desktop/RC0402FR-07226RL.STEP"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz -90 -0 -0)
+		)
+	)
+)

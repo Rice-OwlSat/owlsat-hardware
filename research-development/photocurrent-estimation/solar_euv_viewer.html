@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TIMED/SEE Solar EUV Spectrum Viewer</title>
+<style>
+  :root {
+    --bg: #0a0e1a;
+    --surface: #111827;
+    --surface2: #1a2235;
+    --border: #1e3a5f;
+    --accent: #00c8ff;
+    --accent2: #ff6b35;
+    --accent3: #7fff6b;
+    --text: #e0eeff;
+    --text-dim: #7a99bb;
+    --text-dimmer: #3a5a7a;
+    --warn: #ffb347;
+    --danger: #ff4444;
+    --font-mono: 'JetBrains Mono', 'Fira Mono', 'Consolas', monospace;
+    --font-ui: 'Inter', 'Segoe UI', system-ui, sans-serif;
+    --radius: 6px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-ui);
+    font-size: 13px;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  /* ── Header ── */
+  header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 10px 18px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+
+  header h1 {
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: .04em;
+    color: var(--accent);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  header .mission-tag {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--text-dim);
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    padding: 2px 8px;
+    border-radius: 3px;
+    letter-spacing: .08em;
+  }
+
+  .header-right {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  /* ── Upload zone ── */
+  #drop-zone {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    cursor: pointer;
+    transition: background .15s;
+  }
+
+  #drop-zone:hover { background: var(--surface2); }
+
+  #drop-zone .drop-icon {
+    font-size: 48px;
+    opacity: .35;
+  }
+
+  #drop-zone p {
+    color: var(--text-dim);
+    font-size: 14px;
+    text-align: center;
+  }
+
+  #drop-zone .hint {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-dimmer);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 6px 14px;
+    border-radius: var(--radius);
+  }
+
+  #file-input { display: none; }
+
+  .btn {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 5px 14px;
+    border-radius: var(--radius);
+    cursor: pointer;
+    font-size: 12px;
+    font-family: var(--font-ui);
+    transition: border-color .15s, background .15s;
+    white-space: nowrap;
+  }
+  .btn:hover { border-color: var(--accent); background: #1a2e45; }
+  .btn.active { border-color: var(--accent); background: #0a2a3a; color: var(--accent); }
+  .btn.danger { border-color: #3a1a1a; color: var(--danger); }
+  .btn.danger:hover { border-color: var(--danger); background: #2a0a0a; }
+
+  /* ── Main layout ── */
+  #app { display: none; flex-direction: column; height: 100%; overflow: hidden; }
+
+  /* panels */
+  .panels {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+    min-height: 0;
+  }
+
+  /* ── Spectrum panel ── */
+  #spectrum-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-right: 1px solid var(--border);
+  }
+
+  .panel-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 14px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+    flex-wrap: wrap;
+  }
+
+  .panel-title {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: .07em;
+    margin-right: 4px;
+  }
+
+  .date-display {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--accent);
+    min-width: 120px;
+  }
+
+  .stat-pill {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--text-dim);
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    padding: 2px 8px;
+    border-radius: 3px;
+  }
+
+  canvas { display: block; }
+
+  #spectrum-canvas {
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    cursor: crosshair;
+  }
+
+  /* ── Time panel ── */
+  #time-panel {
+    width: 340px;
+    min-width: 240px;
+    max-width: 420px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    resize: horizontal;
+  }
+
+  #time-canvas {
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    cursor: crosshair;
+  }
+
+  /* ── Wavelength selector ── */
+  #wl-selector {
+    padding: 10px 14px;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    flex-shrink: 0;
+    max-height: 180px;
+    overflow-y: auto;
+  }
+
+  #wl-selector h3 {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: .07em;
+    color: var(--text-dim);
+    margin-bottom: 8px;
+  }
+
+  .wl-add-row {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 8px;
+    align-items: center;
+  }
+
+  .wl-input {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 4px 8px;
+    border-radius: var(--radius);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    width: 70px;
+  }
+  .wl-input:focus { outline: none; border-color: var(--accent); }
+
+  .wl-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+
+  .wl-chip {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 8px;
+    border-radius: 3px;
+    border: 1px solid;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    cursor: pointer;
+    transition: opacity .15s;
+  }
+
+  .wl-chip .remove {
+    opacity: .5;
+    font-size: 10px;
+    line-height: 1;
+  }
+  .wl-chip .remove:hover { opacity: 1; }
+
+  /* ── Slider bar ── */
+  #slider-bar {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 10px 18px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .slider-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  #date-slider {
+    flex: 1;
+    -webkit-appearance: none;
+    height: 4px;
+    background: var(--surface2);
+    border-radius: 2px;
+    outline: none;
+    border: 1px solid var(--border);
+    cursor: pointer;
+  }
+
+  #date-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 6px var(--accent);
+    cursor: pointer;
+  }
+
+  #date-slider::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 6px var(--accent);
+    cursor: pointer;
+    border: none;
+  }
+
+  .slider-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-dim);
+    white-space: nowrap;
+    min-width: 80px;
+    text-align: right;
+  }
+
+  .playback-controls {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  #play-btn { font-size: 14px; padding: 4px 10px; }
+
+  .speed-select {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 4px 8px;
+    border-radius: var(--radius);
+    font-size: 12px;
+    font-family: var(--font-ui);
+    cursor: pointer;
+  }
+
+  /* ── Tooltip ── */
+  #tooltip {
+    position: fixed;
+    background: rgba(10,14,26,.95);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 7px 12px;
+    pointer-events: none;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text);
+    z-index: 1000;
+    display: none;
+    line-height: 1.6;
+    box-shadow: 0 4px 20px rgba(0,0,0,.5);
+  }
+
+  #tooltip .tt-wl { color: var(--accent); font-size: 13px; font-weight: 600; }
+  #tooltip .tt-irr { color: var(--accent3); }
+  #tooltip .tt-invalid { color: var(--danger); }
+
+  /* ── Loading ── */
+  #loading {
+    position: fixed;
+    inset: 0;
+    background: rgba(10,14,26,.85);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    z-index: 999;
+    display: none;
+  }
+
+  .spinner {
+    width: 36px;
+    height: 36px;
+    border: 3px solid var(--border);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin .8s linear infinite;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ── Log bar ── */
+  #log { 
+    font-family: var(--font-mono); 
+    font-size: 10px; 
+    color: var(--text-dimmer); 
+    padding: 3px 18px; 
+    background: var(--surface); 
+    border-top: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+
+  /* scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--surface); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<!-- Upload screen -->
+<div id="upload-screen">
+  <header>
+    <h1>TIMED/SEE EUV Spectrum Viewer</h1>
+    <span class="mission-tag">LASP · 0.1–200 nm</span>
+  </header>
+  <div id="drop-zone">
+    <div class="drop-icon">🛰</div>
+    <p>Drop your TIMED/SEE CSV here, or click to browse</p>
+    <p class="hint">time (yyyyDDD), wavelength (nm), irradiance (W/m²/nm)</p>
+    <button class="btn" onclick="document.getElementById('file-input').click()">Choose File</button>
+    <input type="file" id="file-input" accept=".csv,.txt">
+  </div>
+</div>
+
+<!-- Main app -->
+<div id="app">
+  <header>
+    <h1>TIMED/SEE EUV Viewer</h1>
+    <span class="mission-tag">LASP · 0.1–200 nm</span>
+    <div class="header-right">
+      <span id="header-stats" class="stat-pill"></span>
+      <button class="btn" id="interp-btn" onclick="toggleInterp()">PCHIP Interp: OFF</button>
+      <button class="btn" id="log-scale-btn" onclick="toggleLogScale()">Log Scale: OFF</button>
+      <button class="btn" id="show-invalid-btn" onclick="toggleInvalid()">Show -1: OFF</button>
+      <button class="btn danger" onclick="resetApp()">✕ New File</button>
+    </div>
+  </header>
+
+  <div class="panels">
+    <!-- Spectrum panel -->
+    <div id="spectrum-panel">
+      <div class="panel-header">
+        <span class="panel-title">Spectrum</span>
+        <span class="date-display" id="date-display">—</span>
+        <span class="stat-pill" id="valid-count-pill"></span>
+      </div>
+      <canvas id="spectrum-canvas"></canvas>
+    </div>
+
+    <!-- Time series panel -->
+    <div id="time-panel">
+      <div class="panel-header">
+        <span class="panel-title">Time Series</span>
+        <button class="btn" id="individual-btn" onclick="toggleIndividual()" style="font-size:11px;padding:3px 8px;">Grouped</button>
+      </div>
+      <canvas id="time-canvas"></canvas>
+      <div id="wl-selector">
+        <h3>Tracked Wavelengths</h3>
+        <div class="wl-add-row">
+          <input class="wl-input" id="wl-from" type="number" placeholder="λ nm" min="0" max="200" step="0.5">
+          <span style="color:var(--text-dim);font-size:11px;">to</span>
+          <input class="wl-input" id="wl-to" type="number" placeholder="λ nm" min="0" max="200" step="0.5">
+          <button class="btn" onclick="addWavelength()">+ Add</button>
+          <button class="btn" onclick="addWavelengthFromClick()" id="pick-btn" style="font-size:11px;padding:4px 8px;">Pick from plot</button>
+        </div>
+        <div class="wl-chips" id="wl-chips"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slider bar -->
+  <div id="slider-bar">
+    <div class="slider-row">
+      <input type="range" id="date-slider" min="0" max="0" value="0">
+      <span class="slider-label" id="slider-label"></span>
+    </div>
+    <div class="playback-controls">
+      <button class="btn" id="play-btn" onclick="togglePlay()">▶ Play</button>
+      <span style="color:var(--text-dim);font-size:11px;">Speed:</span>
+      <select class="speed-select" id="speed-select">
+        <option value="200">0.5×</option>
+        <option value="100" selected>1×</option>
+        <option value="50">2×</option>
+        <option value="20">5×</option>
+        <option value="8">12×</option>
+      </select>
+      <span style="color:var(--text-dim);font-size:11px;margin-left:8px;">Step:</span>
+      <select class="speed-select" id="step-select">
+        <option value="1" selected>1 obs</option>
+        <option value="7">7 obs</option>
+        <option value="30">30 obs</option>
+      </select>
+      <span style="color:var(--text-dim);font-size:11px;margin-left:auto;" id="date-range-label"></span>
+    </div>
+  </div>
+
+  <div id="log">Ready.</div>
+</div>
+
+<div id="tooltip"></div>
+<div id="loading"><div class="spinner"></div><span style="color:var(--text-dim);font-size:12px;">Parsing data…</span></div>
+
+<script>
+// ═══════════════════════════════════════════════════════
+// State
+// ═══════════════════════════════════════════════════════
+let dates = [];           // sorted unique date strings
+let wavelengths = [];     // sorted unique wavelengths
+let irr = {};             // irr[date][wl] = value
+let currentIdx = 0;
+let useInterp = false;
+let useLogScale = false;
+let showInvalid = false;
+let playing = false;
+let playTimer = null;
+let pickMode = false;
+
+let trackedWavelengths = [];  // [{from, to, color, label}]
+let individualMode = false;   // false = grouped/summed, true = individual lines
+
+const COLORS = [
+  '#00c8ff','#ff6b35','#7fff6b','#ffb347','#c77dff',
+  '#ff4d94','#00e5cc','#ffec40','#a0c4ff','#ff8fa3'
+];
+
+// ═══════════════════════════════════════════════════════
+// File loading
+// ═══════════════════════════════════════════════════════
+const dropZone = document.getElementById('drop-zone');
+const fileInput = document.getElementById('file-input');
+
+dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.style.background = '#1a2235'; });
+dropZone.addEventListener('dragleave', () => { dropZone.style.background = ''; });
+dropZone.addEventListener('drop', e => { e.preventDefault(); dropZone.style.background = ''; loadFile(e.dataTransfer.files[0]); });
+fileInput.addEventListener('change', e => loadFile(e.target.files[0]));
+
+function loadFile(file) {
+  if (!file) return;
+  showLoading(true);
+  const reader = new FileReader();
+  reader.onload = e => {
+    setTimeout(() => { parseCSV(e.target.result); showLoading(false); }, 20);
+  };
+  reader.readAsText(file);
+}
+
+function parseCSV(text) {
+  const lines = text.split('\n');
+  const dateSet = new Set(), wlSet = new Set();
+  irr = {};
+  let skipped = 0, total = 0;
+
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i].trim();
+    if (!line || line.toLowerCase().startsWith('time')) continue;
+    const parts = line.split(',');
+    if (parts.length < 3) { skipped++; continue; }
+    const dateStr = parts[0].trim();
+    const wl = parseFloat(parts[1]);
+    const val = parseFloat(parts[2]);
+    if (isNaN(wl) || isNaN(val) || !dateStr) { skipped++; continue; }
+    if (!irr[dateStr]) irr[dateStr] = {};
+    irr[dateStr][wl] = val;
+    dateSet.add(dateStr);
+    wlSet.add(wl);
+    total++;
+  }
+
+  dates = Array.from(dateSet).sort();
+  wavelengths = Array.from(wlSet).sort((a, b) => a - b);
+
+  if (dates.length === 0) { alert('No valid data found. Check CSV format.'); showLoading(false); return; }
+
+  log(`Loaded ${total.toLocaleString()} data points · ${dates.length} obs · ${wavelengths.length} wavelengths · ${skipped} skipped`);
+
+  document.getElementById('header-stats').textContent =
+    `${dates.length} obs · ${wavelengths.length} λ · ${(wavelengths[0]).toFixed(1)}–${(wavelengths[wavelengths.length-1]).toFixed(1)} nm`;
+
+  document.getElementById('date-range-label').textContent =
+    `${formatDate(dates[0])} → ${formatDate(dates[dates.length-1])}`;
+
+  const slider = document.getElementById('date-slider');
+  slider.max = dates.length - 1;
+  slider.value = 0;
+  slider.addEventListener('input', () => { currentIdx = +slider.value; render(); });
+
+  currentIdx = 0;
+  document.getElementById('upload-screen').style.display = 'none';
+  document.getElementById('app').style.display = 'flex';
+
+  setupCanvases();
+  render();
+}
+
+function formatDate(yyyyDDD) {
+  const s = String(yyyyDDD).trim();
+  if (s.length < 7) return s;
+  const year = parseInt(s.slice(0, 4));
+  const doy = parseInt(s.slice(4));
+  const d = new Date(year, 0, doy);
+  return d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+}
+
+function yyyyDDDtoJD(s) {
+  const str = String(s).trim();
+  const year = parseInt(str.slice(0, 4));
+  const doy = parseInt(str.slice(4));
+  const leapdays = Math.floor(year/4)
+  return year * 365 + doy + leapdays;
+}
+
+// ═══════════════════════════════════════════════════════
+// Canvas setup & resize
+// ═══════════════════════════════════════════════════════
+function setupCanvases() {
+  resizeCanvases();
+  window.addEventListener('resize', () => { resizeCanvases(); render(); });
+
+  // Spectrum mouse events
+  const sc = document.getElementById('spectrum-canvas');
+  sc.addEventListener('mousemove', onSpectrumHover);
+  sc.addEventListener('mouseleave', hideTooltip);
+  sc.addEventListener('click', onSpectrumClick);
+
+  // Time canvas hover
+  const tc = document.getElementById('time-canvas');
+  tc.addEventListener('mousemove', onTimeHover);
+  tc.addEventListener('mouseleave', hideTooltip);
+  tc.addEventListener('click', onTimeClick);
+}
+
+function resizeCanvases() {
+  const sc = document.getElementById('spectrum-canvas');
+  const sp = document.getElementById('spectrum-panel');
+  sc.width = sp.clientWidth;
+  sc.height = sp.clientHeight - sc.offsetTop;
+
+  const tc = document.getElementById('time-canvas');
+  const tp = document.getElementById('time-panel');
+  tc.width = tp.clientWidth;
+  const wlH = document.getElementById('wl-selector').offsetHeight;
+  const phH = tp.querySelector('.panel-header').offsetHeight;
+  tc.height = Math.max(tp.clientHeight - wlH - phH - 2, 80);
+}
+
+// ═══════════════════════════════════════════════════════
+// PCHIP interpolation
+// ═══════════════════════════════════════════════════════
+function pchip(xs, ys, evalX) {
+  const n = xs.length;
+  if (n === 0) return [];
+  if (n === 1) return evalX.map(() => ys[0]);
+
+  const h = [], delta = [];
+  for (let i = 0; i < n - 1; i++) {
+    h[i] = xs[i+1] - xs[i];
+    delta[i] = h[i] > 0 ? (ys[i+1] - ys[i]) / h[i] : 0;
+  }
+
+  const d = new Array(n).fill(0);
+  d[0] = delta[0];
+  d[n-1] = delta[n-2];
+  for (let i = 1; i < n - 1; i++) {
+    if (delta[i-1] * delta[i] <= 0) { d[i] = 0; }
+    else {
+      const w1 = 2*h[i] + h[i-1], w2 = h[i] + 2*h[i-1];
+      d[i] = (w1 + w2) / (w1/delta[i-1] + w2/delta[i]);
+    }
+  }
+
+  return evalX.map(x => {
+    let i = 0;
+    for (let j = 0; j < n - 1; j++) { if (x >= xs[j]) i = j; }
+    const t = (x - xs[i]) / h[i];
+    const t2 = t*t, t3 = t2*t;
+    return (2*t3 - 3*t2 + 1)*ys[i]
+         + (t3 - 2*t2 + t)*h[i]*d[i]
+         + (-2*t3 + 3*t2)*ys[i+1]
+         + (t3 - t2)*h[i]*d[i+1];
+  });
+}
+
+// ═══════════════════════════════════════════════════════
+// Get spectrum for a date
+// ═══════════════════════════════════════════════════════
+function getSpectrum(dateStr, includeInvalid) {
+  const row = irr[dateStr] || {};
+  const xs = [], ys = [];
+  for (const wl of wavelengths) {
+    const v = row[wl];
+    if (v === undefined) continue;
+    if (!includeInvalid && v <= 0) continue;
+    xs.push(wl);
+    ys.push(v <= 0 ? null : v);
+  }
+  return { xs, ys };
+}
+
+// ═══════════════════════════════════════════════════════
+// Draw spectrum canvas
+// ═══════════════════════════════════════════════════════
+const PAD = { top: 28, right: 20, bottom: 44, left: 72 };
+
+function drawSpectrum() {
+  const canvas = document.getElementById('spectrum-canvas');
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  const pw = W - PAD.left - PAD.right;
+  const ph = H - PAD.top - PAD.bottom;
+
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = '#0a0e1a';
+  ctx.fillRect(0, 0, W, H);
+
+  const dateStr = dates[currentIdx];
+  const row = irr[dateStr] || {};
+
+  // Separate valid & invalid
+  const validXs = [], validYs = [], invalidXs = [];
+  for (const wl of wavelengths) {
+    const v = row[wl];
+    if (v === undefined) continue;
+    if (v <= 0) { invalidXs.push(wl); }
+    else { validXs.push(wl); validYs.push(v); }
+  }
+
+  // Update header pill
+  document.getElementById('valid-count-pill').textContent =
+    `${validYs.length} valid · ${invalidXs.length} flagged`;
+
+  if (validYs.length === 0) {
+    ctx.fillStyle = '#3a5a7a';
+    ctx.font = '13px ' + getComputedStyle(document.body).getPropertyValue('--font-ui');
+    ctx.textAlign = 'center';
+    ctx.fillText('No valid data for this date', W/2, H/2);
+    return;
+  }
+
+  // X scale
+  const xMin = wavelengths[0], xMax = wavelengths[wavelengths.length - 1];
+  const toX = wl => PAD.left + (wl - xMin) / (xMax - xMin) * pw;
+
+  // Y scale
+  let yMin, yMax;
+  if (useLogScale) {
+    const posVals = validYs.filter(v => v > 0);
+    yMin = Math.log10(Math.min(...posVals) * 0.5);
+    yMax = Math.log10(Math.max(...posVals) * 2);
+  } else {
+    yMin = 0;
+    yMax = Math.max(...validYs) * 1.1;
+  }
+
+  const toY = v => {
+    if (useLogScale) {
+      const lv = v <= 0 ? yMin : Math.log10(v);
+      return PAD.top + ph - (lv - yMin) / (yMax - yMin) * ph;
+    }
+    return PAD.top + ph - (v - yMin) / (yMax - yMin) * ph;
+  };
+
+  // Grid
+  ctx.strokeStyle = '#1e3a5f';
+  ctx.lineWidth = 1;
+  const yTicks = 6;
+  ctx.font = '10px ' + getComputedStyle(document.body).getPropertyValue('--font-mono');
+  ctx.fillStyle = '#3a5a7a';
+  ctx.textAlign = 'right';
+  for (let i = 0; i <= yTicks; i++) {
+    const frac = i / yTicks;
+    const y = PAD.top + ph - frac * ph;
+    ctx.beginPath(); ctx.moveTo(PAD.left, y); ctx.lineTo(PAD.left + pw, y); ctx.stroke();
+    const val = useLogScale
+      ? Math.pow(10, yMin + frac * (yMax - yMin))
+      : (yMin + frac * (yMax - yMin));
+    ctx.fillText(fmtSci(val), PAD.left - 4, y + 3);
+  }
+
+  // X ticks
+  const xStep = pickNiceStep((xMax - xMin) / 10);
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#3a5a7a';
+  for (let wl = Math.ceil(xMin / xStep) * xStep; wl <= xMax; wl += xStep) {
+    const x = toX(wl);
+    ctx.beginPath(); ctx.moveTo(x, PAD.top + ph); ctx.lineTo(x, PAD.top + ph + 5); ctx.stroke();
+    ctx.fillText(wl.toFixed(0), x, PAD.top + ph + 16);
+  }
+
+  // Axes labels
+  ctx.fillStyle = '#7a99bb';
+  ctx.font = '11px ' + getComputedStyle(document.body).getPropertyValue('--font-ui');
+  ctx.textAlign = 'center';
+  ctx.fillText('Wavelength (nm)', PAD.left + pw/2, H - 4);
+  ctx.save();
+  ctx.translate(13, PAD.top + ph/2);
+  ctx.rotate(-Math.PI/2);
+  ctx.fillText('Irradiance (W/m²/nm)', 0, 0);
+  ctx.restore();
+
+  // Invalid markers
+  if (showInvalid && invalidXs.length > 0) {
+    ctx.strokeStyle = '#ff444440';
+    ctx.lineWidth = 1;
+    for (const wl of invalidXs) {
+      const x = toX(wl);
+      ctx.beginPath(); ctx.moveTo(x, PAD.top); ctx.lineTo(x, PAD.top + ph); ctx.stroke();
+    }
+  }
+
+  // Tracked wavelength bands
+  for (const tw of trackedWavelengths) {
+    const x1 = toX(tw.from), x2 = toX(tw.to);
+    ctx.fillStyle = tw.color + '18';
+    ctx.fillRect(x1, PAD.top, x2 - x1, ph);
+    ctx.strokeStyle = tw.color + '60';
+    ctx.lineWidth = 1;
+    ctx.setLineDash([3, 3]);
+    ctx.beginPath(); ctx.moveTo(x1, PAD.top); ctx.lineTo(x1, PAD.top + ph); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x2, PAD.top); ctx.lineTo(x2, PAD.top + ph); ctx.stroke();
+    ctx.setLineDash([]);
+  }
+
+  // Interpolated curve
+  if (useInterp && validXs.length > 3) {
+    const evalXs = [];
+    for (let x = validXs[0]; x <= validXs[validXs.length-1]; x += 0.1) evalXs.push(x);
+    const evalYs = pchip(validXs, validYs, evalXs);
+
+    ctx.beginPath();
+    ctx.strokeStyle = '#00c8ff60';
+    ctx.lineWidth = 1.5;
+    let first = true;
+    for (let i = 0; i < evalXs.length; i++) {
+      const y = toY(evalYs[i]);
+      if (y < PAD.top - 2 || y > PAD.top + ph + 2) { first = true; continue; }
+      if (first) { ctx.moveTo(toX(evalXs[i]), y); first = false; }
+      else ctx.lineTo(toX(evalXs[i]), y);
+    }
+    ctx.stroke();
+  }
+
+  // Data points
+  const dotR = validXs.length > 100 ? 2 : 3;
+  for (let i = 0; i < validXs.length; i++) {
+    const x = toX(validXs[i]);
+    const y = toY(validYs[i]);
+    ctx.beginPath();
+    ctx.arc(x, y, dotR, 0, Math.PI * 2);
+    // Color by wavelength band (EUV color hint)
+    const hue = 190 + (validXs[i] / xMax) * 120;
+    ctx.fillStyle = `hsl(${hue},90%,60%)`;
+    ctx.fill();
+  }
+
+  // Axes border
+  ctx.strokeStyle = '#1e3a5f';
+  ctx.lineWidth = 1;
+  ctx.strokeRect(PAD.left, PAD.top, pw, ph);
+
+  // Update date display
+  document.getElementById('date-display').textContent = formatDate(dateStr) + ` (${dateStr})`;
+  document.getElementById('slider-label').textContent = `${currentIdx + 1} / ${dates.length}`;
+  document.getElementById('date-slider').value = currentIdx;
+}
+
+// ═══════════════════════════════════════════════════════
+// Draw time series canvas
+// ═══════════════════════════════════════════════════════
+function drawTimeSeries() {
+  const canvas = document.getElementById('time-canvas');
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  const TPad = { top: 20, right: 14, bottom: 36, left: 62 };
+  const pw = W - TPad.left - TPad.right;
+  const ph = H - TPad.top - TPad.bottom;
+
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = '#0a0e1a';
+  ctx.fillRect(0, 0, W, H);
+
+  if (trackedWavelengths.length === 0) {
+    ctx.fillStyle = '#3a5a7a';
+    ctx.font = '11px Inter, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('Add wavelengths below', W/2, H/2 - 8);
+    ctx.fillText('to see time series', W/2, H/2 + 8);
+    return;
+  }
+
+  // Build series
+  const series = [];
+  if (individualMode) {
+    for (const tw of trackedWavelengths) {
+      const xs = [], ys = [];
+      for (const d of dates) {
+        const row = irr[d] || {};
+        let sum = 0, cnt = 0;
+        for (const wl of wavelengths) {
+          if (wl >= tw.from && wl <= tw.to) {
+            const v = row[wl];
+            if (v && v > 0) { sum += v; cnt++; }
+          }
+        }
+        xs.push(yyyyDDDtoJD(d));
+        ys.push(cnt > 0 ? sum : null);
+      }
+      series.push({ label: tw.label, color: tw.color, xs, ys });
+    }
+  } else {
+    // Grouped = sum all tracked bands
+    const xs = [], ys = [];
+    for (const d of dates) {
+      const row = irr[d] || {};
+      let sum = 0, any = false;
+      for (const tw of trackedWavelengths) {
+        for (const wl of wavelengths) {
+          if (wl >= tw.from && wl <= tw.to) {
+            const v = row[wl];
+            if (v && v > 0) { sum += v; any = true; }
+          }
+        }
+      }
+      xs.push(yyyyDDDtoJD(d));
+      ys.push(any ? sum : null);
+    }
+    const label = trackedWavelengths.map(t => t.label).join(' + ');
+    series.push({ label, color: '#00c8ff', xs, ys });
+  }
+
+  // Scales
+  let allY = [];
+  for (const s of series) allY = allY.concat(s.ys.filter(v => v !== null));
+  if (allY.length === 0) return;
+
+  const xVals = series[0].xs;
+  const xMin = xVals[0], xMax = xVals[xVals.length - 1];
+  const yMax = Math.max(...allY) * 1.1;
+  const yMin = useLogScale ? Math.min(...allY.filter(v=>v>0)) * 0.5 : 0;
+
+  const toX = jd => TPad.left + (jd - xMin) / (xMax - xMin) * pw;
+  const toY = v => {
+    if (useLogScale) {
+      const lv = v <= 0 ? Math.log10(yMin) : Math.log10(v);
+      const lyMin = Math.log10(yMin), lyMax = Math.log10(yMax);
+      return TPad.top + ph - (lv - lyMin) / (lyMax - lyMin) * ph;
+    }
+    return TPad.top + ph - (v - yMin) / (yMax - yMin) * ph;
+  };
+
+  // Grid
+  ctx.strokeStyle = '#1e3a5f';
+  ctx.lineWidth = 1;
+  ctx.font = '9px monospace';
+  ctx.fillStyle = '#3a5a7a';
+  ctx.textAlign = 'right';
+  for (let i = 0; i <= 4; i++) {
+    const frac = i / 4;
+    const y = TPad.top + ph - frac * ph;
+    ctx.beginPath(); ctx.moveTo(TPad.left, y); ctx.lineTo(TPad.left + pw, y); ctx.stroke();
+    const val = useLogScale
+      ? Math.pow(10, Math.log10(yMin) + frac * (Math.log10(yMax) - Math.log10(yMin)))
+      : yMin + frac * (yMax - yMin);
+    ctx.fillText(fmtSci(val), TPad.left - 3, y + 3);
+  }
+
+  // X ticks — pick a few year markers
+  const yearStart = Math.ceil(xMin / 1000) * 1000;
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#3a5a7a';
+  for (let jd = yearStart; jd <= xMax; jd += 1000) {
+    const x = toX(jd);
+    if (x < TPad.left || x > TPad.left + pw) continue;
+    ctx.beginPath(); ctx.moveTo(x, TPad.top + ph); ctx.lineTo(x, TPad.top + ph + 4); ctx.stroke();
+    ctx.fillText(Math.floor(jd / 1000), x, TPad.top + ph + 14);
+  }
+
+  // Draw lines
+  for (const s of series) {
+    ctx.beginPath();
+    ctx.strokeStyle = s.color;
+    ctx.lineWidth = 1.5;
+    let first = true;
+    for (let i = 0; i < s.xs.length; i++) {
+      if (s.ys[i] === null) { first = true; continue; }
+      const x = toX(s.xs[i]);
+      const y = toY(s.ys[i]);
+      if (first) { ctx.moveTo(x, y); first = false; }
+      else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+  }
+
+  // Current date line
+  const cx = toX(yyyyDDDtoJD(dates[currentIdx]));
+  ctx.strokeStyle = '#ffffff40';
+  ctx.lineWidth = 1;
+  ctx.setLineDash([3, 3]);
+  ctx.beginPath(); ctx.moveTo(cx, TPad.top); ctx.lineTo(cx, TPad.top + ph); ctx.stroke();
+  ctx.setLineDash([]);
+
+  // Legend
+  if (individualMode && series.length > 1) {
+    let ly = TPad.top + 6;
+    for (const s of series) {
+      ctx.fillStyle = s.color;
+      ctx.fillRect(TPad.left + 4, ly, 16, 2);
+      ctx.font = '9px monospace';
+      ctx.fillText(s.label, TPad.left + 24, ly + 3);
+      ly += 13;
+    }
+  }
+
+  // Border
+  ctx.strokeStyle = '#1e3a5f';
+  ctx.lineWidth = 1;
+  ctx.strokeRect(TPad.left, TPad.top, pw, ph);
+}
+
+// ═══════════════════════════════════════════════════════
+// Hover / click handlers
+// ═══════════════════════════════════════════════════════
+function onSpectrumHover(e) {
+  const canvas = document.getElementById('spectrum-canvas');
+  const rect = canvas.getBoundingClientRect();
+  const mx = (e.clientX - rect.left) * (canvas.width / rect.width);
+  const my = (e.clientY - rect.top) * (canvas.height / rect.height);
+  const pw = canvas.width - PAD.left - PAD.right;
+  const ph = canvas.height - PAD.top - PAD.bottom;
+
+  if (mx < PAD.left || mx > PAD.left + pw || my < PAD.top || my > PAD.top + ph) {
+    hideTooltip(); return;
+  }
+
+  const xMin = wavelengths[0], xMax = wavelengths[wavelengths.length - 1];
+  const wlHover = xMin + (mx - PAD.left) / pw * (xMax - xMin);
+
+  // Find nearest wavelength
+  let nearest = wavelengths[0], minDist = Infinity;
+  for (const wl of wavelengths) {
+    if (Math.abs(wl - wlHover) < minDist) { minDist = Math.abs(wl - wlHover); nearest = wl; }
+  }
+
+  const dateStr = dates[currentIdx];
+  const val = (irr[dateStr] || {})[nearest];
+  const tt = document.getElementById('tooltip');
+  if (val === undefined) { hideTooltip(); return; }
+
+  tt.innerHTML = `<div class="tt-wl">${nearest.toFixed(2)} nm</div>` +
+    (val <= 0
+      ? `<div class="tt-invalid">Flagged invalid (${val})</div>`
+      : `<div class="tt-irr">${fmtSci(val)} W/m²/nm</div>`);
+
+  tt.style.display = 'block';
+  tt.style.left = (e.clientX + 14) + 'px';
+  tt.style.top = (e.clientY - 10) + 'px';
+}
+
+function onSpectrumClick(e) {
+  if (!pickMode) return;
+  const canvas = document.getElementById('spectrum-canvas');
+  const rect = canvas.getBoundingClientRect();
+  const mx = (e.clientX - rect.left) * (canvas.width / rect.width);
+  const pw = canvas.width - PAD.left - PAD.right;
+  const xMin = wavelengths[0], xMax = wavelengths[wavelengths.length - 1];
+  const wlClick = xMin + (mx - PAD.left) / pw * (xMax - xMin);
+
+  let nearest = wavelengths[0], minDist = Infinity;
+  for (const wl of wavelengths) {
+    if (Math.abs(wl - wlClick) < minDist) { minDist = Math.abs(wl - wlClick); nearest = wl; }
+  }
+
+  document.getElementById('wl-from').value = nearest;
+  document.getElementById('wl-to').value = nearest;
+  pickMode = false;
+  document.getElementById('pick-btn').classList.remove('active');
+  canvas.style.cursor = 'crosshair';
+}
+
+function onTimeHover(e) {
+  const canvas = document.getElementById('time-canvas');
+  const TPad = { top: 20, right: 14, bottom: 36, left: 62 };
+  const rect = canvas.getBoundingClientRect();
+  const mx = (e.clientX - rect.left) * (canvas.width / rect.width);
+  const pw = canvas.width - TPad.left - TPad.right;
+
+  if (mx < TPad.left || mx > TPad.left + pw) { hideTooltip(); return; }
+
+  const xMin = yyyyDDDtoJD(dates[0]), xMax = yyyyDDDtoJD(dates[dates.length - 1]);
+  const jdHover = xMin + (mx - TPad.left) / pw * (xMax - xMin);
+  let nearestIdx = 0, minDist = Infinity;
+  for (let i = 0; i < dates.length; i++) {
+    const dist = Math.abs(yyyyDDDtoJD(dates[i]) - jdHover);
+    if (dist < minDist) { minDist = dist; nearestIdx = i; }
+  }
+
+  const tt = document.getElementById('tooltip');
+  tt.innerHTML = `<div class="tt-wl">${formatDate(dates[nearestIdx])}</div>`;
+  tt.style.display = 'block';
+  tt.style.left = (e.clientX + 14) + 'px';
+  tt.style.top = (e.clientY - 10) + 'px';
+}
+
+function onTimeClick(e) {
+  const canvas = document.getElementById('time-canvas');
+  const TPad = { top: 20, right: 14, bottom: 36, left: 62 };
+  const rect = canvas.getBoundingClientRect();
+  const mx = (e.clientX - rect.left) * (canvas.width / rect.width);
+  const pw = canvas.width - TPad.left - TPad.right;
+  if (mx < TPad.left || mx > TPad.left + pw) return;
+
+  const xMin = yyyyDDDtoJD(dates[0]), xMax = yyyyDDDtoJD(dates[dates.length - 1]);
+  const jdHover = xMin + (mx - TPad.left) / pw * (xMax - xMin);
+  let nearestIdx = 0, minDist = Infinity;
+  for (let i = 0; i < dates.length; i++) {
+    const dist = Math.abs(yyyyDDDtoJD(dates[i]) - jdHover);
+    if (dist < minDist) { minDist = dist; nearestIdx = i; }
+  }
+  currentIdx = nearestIdx;
+  render();
+}
+
+function hideTooltip() {
+  document.getElementById('tooltip').style.display = 'none';
+}
+
+// ═══════════════════════════════════════════════════════
+// Wavelength tracking
+// ═══════════════════════════════════════════════════════
+function addWavelength() {
+  const from = parseFloat(document.getElementById('wl-from').value);
+  const to = parseFloat(document.getElementById('wl-to').value);
+  if (isNaN(from)) return;
+  const f = Math.min(from, isNaN(to) ? from : to);
+  const t = Math.max(from, isNaN(to) ? from : to);
+  const color = COLORS[trackedWavelengths.length % COLORS.length];
+  const label = f === t ? `${f.toFixed(1)} nm` : `${f.toFixed(1)}–${t.toFixed(1)} nm`;
+  trackedWavelengths.push({ from: f, to: t, color, label });
+  document.getElementById('wl-from').value = '';
+  document.getElementById('wl-to').value = '';
+  renderChips();
+  render();
+}
+
+function removeWavelength(i) {
+  trackedWavelengths.splice(i, 1);
+  renderChips();
+  render();
+}
+
+function renderChips() {
+  const container = document.getElementById('wl-chips');
+  container.innerHTML = '';
+  trackedWavelengths.forEach((tw, i) => {
+    const chip = document.createElement('div');
+    chip.className = 'wl-chip';
+    chip.style.borderColor = tw.color + '80';
+    chip.style.background = tw.color + '15';
+    chip.style.color = tw.color;
+    chip.innerHTML = `${tw.label} <span class="remove" onclick="removeWavelength(${i})">✕</span>`;
+    container.appendChild(chip);
+  });
+}
+
+function addWavelengthFromClick() {
+  pickMode = !pickMode;
+  const btn = document.getElementById('pick-btn');
+  const sc = document.getElementById('spectrum-canvas');
+  if (pickMode) {
+    btn.classList.add('active');
+    sc.style.cursor = 'cell';
+    log('Click on the spectrum to pick a wavelength');
+  } else {
+    btn.classList.remove('active');
+    sc.style.cursor = 'crosshair';
+  }
+}
+
+// ═══════════════════════════════════════════════════════
+// Toggles
+// ═══════════════════════════════════════════════════════
+function toggleInterp() {
+  useInterp = !useInterp;
+  const btn = document.getElementById('interp-btn');
+  btn.textContent = `PCHIP Interp: ${useInterp ? 'ON' : 'OFF'}`;
+  btn.classList.toggle('active', useInterp);
+  render();
+}
+
+function toggleLogScale() {
+  useLogScale = !useLogScale;
+  const btn = document.getElementById('log-scale-btn');
+  btn.textContent = `Log Scale: ${useLogScale ? 'ON' : 'OFF'}`;
+  btn.classList.toggle('active', useLogScale);
+  render();
+}
+
+function toggleInvalid() {
+  showInvalid = !showInvalid;
+  const btn = document.getElementById('show-invalid-btn');
+  btn.textContent = `Show -1: ${showInvalid ? 'ON' : 'OFF'}`;
+  btn.classList.toggle('active', showInvalid);
+  render();
+}
+
+function toggleIndividual() {
+  individualMode = !individualMode;
+  const btn = document.getElementById('individual-btn');
+  btn.textContent = individualMode ? 'Individual' : 'Grouped';
+  render();
+}
+
+// ═══════════════════════════════════════════════════════
+// Playback
+// ═══════════════════════════════════════════════════════
+function togglePlay() {
+  playing = !playing;
+  const btn = document.getElementById('play-btn');
+  if (playing) {
+    btn.textContent = '⏸ Pause';
+    schedulePlay();
+  } else {
+    btn.textContent = '▶ Play';
+    clearTimeout(playTimer);
+  }
+}
+
+function schedulePlay() {
+  if (!playing) return;
+  const speed = +document.getElementById('speed-select').value;
+  const step = +document.getElementById('step-select').value;
+  playTimer = setTimeout(() => {
+    currentIdx = (currentIdx + step) % dates.length;
+    render();
+    schedulePlay();
+  }, speed);
+}
+
+// ═══════════════════════════════════════════════════════
+// Keyboard nav
+// ═══════════════════════════════════════════════════════
+document.addEventListener('keydown', e => {
+  if (!dates.length) return;
+  if (e.key === 'ArrowRight' || e.key === 'ArrowUp') {
+    currentIdx = Math.min(currentIdx + 1, dates.length - 1); render();
+  } else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') {
+    currentIdx = Math.max(currentIdx - 1, 0); render();
+  } else if (e.key === ' ') {
+    e.preventDefault(); togglePlay();
+  }
+});
+
+// ═══════════════════════════════════════════════════════
+// Utilities
+// ═══════════════════════════════════════════════════════
+function fmtSci(v) {
+  if (v === 0 || v === null) return '0';
+  if (Math.abs(v) < 0.001 || Math.abs(v) >= 10000) return v.toExponential(2);
+  return v.toPrecision(3);
+}
+
+function pickNiceStep(rough) {
+  const mag = Math.pow(10, Math.floor(Math.log10(rough)));
+  const norm = rough / mag;
+  if (norm < 1.5) return mag;
+  if (norm < 3.5) return 2 * mag;
+  if (norm < 7.5) return 5 * mag;
+  return 10 * mag;
+}
+
+function log(msg) {
+  document.getElementById('log').textContent = msg;
+}
+
+function showLoading(on) {
+  document.getElementById('loading').style.display = on ? 'flex' : 'none';
+}
+
+function render() {
+  drawSpectrum();
+  drawTimeSeries();
+}
+
+function resetApp() {
+  if (!confirm('Load a new file? This will clear current data.')) return;
+  dates = []; wavelengths = []; irr = {};
+  trackedWavelengths = [];
+  playing = false; clearTimeout(playTimer);
+  document.getElementById('play-btn').textContent = '▶ Play';
+  document.getElementById('wl-chips').innerHTML = '';
+  document.getElementById('upload-screen').style.display = '';
+  document.getElementById('app').style.display = 'none';
+  fileInput.value = '';
+}
+</script>
+</body>
+</html>

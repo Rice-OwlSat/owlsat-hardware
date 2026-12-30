@@ -1,0 +1,602 @@
+(kicad_sch
+	(version 20250114)
+	(generator "eeschema")
+	(generator_version "9.0")
+	(uuid "3c3979b6-62fa-49ea-998e-dd7f8a4231c8")
+	(paper "A0")
+	(lib_symbols)
+	(text "OwlSat was developed by students at Rice University\nunder the direction of Dr. Patricia Reiff, Charlotte, \nBrandon, Luke, Roman, Enzo, Andrew, Clay, Jose...\nBased off the Obi Wan Komputer based on the work of \nstudents at Oakwood High School under the direction of Michael Lyle\nIn turn based on the PyCubed project by Maximilian Holliday\n\nAs all previous work was licensed under CC BY-SA 4.0,\nthis work OwlSat Mainboard (c) 2025- by Rice University\nis licensed under the same license. To view a copy of this license, visit\nhttps://creativecommons.org/licenses/by-sa/4.0/"
+		(exclude_from_sim no)
+		(at 20.955 39.37 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+			(href "https://creativecommons.org/licenses/by-sa/4.0/")
+		)
+		(uuid "06908f0d-1a67-42c8-8695-6f03d826a950")
+	)
+	(text "Discrete watchdog timer\nfor MCU fault detection"
+		(exclude_from_sim no)
+		(at 483.616 400.177 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "0fbf990f-ab81-4900-bc0b-176b37bd6dda")
+	)
+	(text "Burn wire drivers\nBattery heater driver"
+		(exclude_from_sim no)
+		(at 576.326 379.73 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "2f94d2fc-62b6-4230-adca-02df175cdc05")
+	)
+	(text "GPS module, \nantenna connector,\nantenna splitter?,\nCANBUS transciever\nfor AMSAT"
+		(exclude_from_sim no)
+		(at 516.509 403.352 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "42f02afc-e9f1-4632-8153-8ca5b0556e75")
+	)
+	(text "Magnetorquer driver,\nIMU,\nMagnetorquer supply\nconditioning"
+		(exclude_from_sim no)
+		(at 576.199 402.209 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "654ed2b3-7998-4f3e-83ee-5637b69d90eb")
+	)
+	(text "RP2350B and \nsupporting circuitry,\nBlinkenlights,\nButtons"
+		(exclude_from_sim no)
+		(at 483.743 383.286 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "864e33ef-a773-4eda-a363-6a38b3e59efc")
+	)
+	(text "MPPT tracking chargers\nand solar voltage\nmonitoring"
+		(exclude_from_sim no)
+		(at 546.227 401.32 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "9c15517a-40d1-4d45-827f-116eef7335fb")
+	)
+	(text "Mux, \ntransimpedance amp,\nADC,\nPhotodiode connectors"
+		(exclude_from_sim no)
+		(at 607.187 382.27 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "a93f1390-9586-440d-aa9f-73943c605841")
+	)
+	(text "Possibly add in switching regulator for radio for added efficiency\nLook at AMSAT documentation for compatibility details though"
+		(exclude_from_sim no)
+		(at 559.689 350.266 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "cc5a8382-8a54-42a2-b01c-8a802dbb9168")
+	)
+	(text "Stacking connector,\nUSB-C,\nBattery connector"
+		(exclude_from_sim no)
+		(at 516.509 381.762 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "d7840b8d-f1e6-4996-a843-93e0c418be0a")
+	)
+	(text "TODO: Look at errata, add in ICs"
+		(exclude_from_sim no)
+		(at 560.197 359.41 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "de26b4d3-9b8f-4c3d-8741-197c398eb882")
+	)
+	(text "USB battery charger,\n3.3v regulator\nsome switching\nand power path,\nlatchup OC protection,\nbattery fuel gauge,\nbattery NTC"
+		(exclude_from_sim no)
+		(at 545.465 381.762 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "ed75d3df-1e27-46ec-bfe1-5602c8fadc89")
+	)
+	(text "I2C bus protection\nSPI bus protector"
+		(exclude_from_sim no)
+		(at 605.917 400.05 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "f96b12ce-9f61-4e98-a123-b0dfa9ed29ee")
+	)
+	(sheet
+		(at 575.945 397.51)
+		(size 23.495 10.795)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "03f7fbc4-810e-4346-b7d3-63a6e13246e2")
+		(property "Sheetname" "Attitude Control"
+			(at 575.945 396.7984 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "ACS.kicad_sch"
+			(at 575.945 408.8896 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Field2" ""
+			(at 575.945 397.51 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "owlsat-2-electric-boogaloo"
+				(path "/3c3979b6-62fa-49ea-998e-dd7f8a4231c8"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 516.255 377.19)
+		(size 20.955 11.43)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "19641949-92d6-406b-87a9-fe4dd3d51cdb")
+		(property "Sheetname" "Connectors"
+			(at 516.255 376.4784 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "Connectors.kicad_sch"
+			(at 516.255 389.2046 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "owlsat-2-electric-boogaloo"
+				(path "/3c3979b6-62fa-49ea-998e-dd7f8a4231c8"
+					(page "6")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 545.465 397.51)
+		(size 25.4 11.43)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "200d117a-29e8-4867-8f61-31facf303bbb")
+		(property "Sheetname" "Solar chargers"
+			(at 545.465 396.7984 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "solar.kicad_sch"
+			(at 545.465 409.5246 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "owlsat-2-electric-boogaloo"
+				(path "/3c3979b6-62fa-49ea-998e-dd7f8a4231c8"
+					(page "10")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 545.465 374.015)
+		(size 23.495 14.605)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "21d22fbd-f52c-4f2b-821e-69998e0a7760")
+		(property "Sheetname" "Power"
+			(at 545.465 373.3034 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "Power.kicad_sch"
+			(at 545.465 389.2046 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "owlsat-2-electric-boogaloo"
+				(path "/3c3979b6-62fa-49ea-998e-dd7f8a4231c8"
+					(page "9")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 575.945 377.19)
+		(size 24.13 10.16)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "2ddee349-e8d1-4ba4-821f-32f2e76603cc")
+		(property "Sheetname" "Burn Wires and Thermal"
+			(at 575.945 376.4784 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "Burn Wires.kicad_sch"
+			(at 575.945 387.9346 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Field2" ""
+			(at 575.945 377.19 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "owlsat-2-electric-boogaloo"
+				(path "/3c3979b6-62fa-49ea-998e-dd7f8a4231c8"
+					(page "4")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 483.235 377.19)
+		(size 26.67 12.065)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "42510b56-01d2-44e5-8a70-56c38588346b")
+		(property "Sheetname" "Avionics"
+			(at 483.235 376.4784 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "Avionics.kicad_sch"
+			(at 483.235 389.8396 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Field2" ""
+			(at 483.235 377.19 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "owlsat-2-electric-boogaloo"
+				(path "/3c3979b6-62fa-49ea-998e-dd7f8a4231c8"
+					(page "3")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 516.255 397.51)
+		(size 23.495 11.43)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "64d95bcd-cc49-4374-93ec-00ba72846b14")
+		(property "Sheetname" "GPS and CAN"
+			(at 516.255 396.7984 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "GPS+CAN.kicad_sch"
+			(at 516.255 409.5246 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "owlsat-2-electric-boogaloo"
+				(path "/3c3979b6-62fa-49ea-998e-dd7f8a4231c8"
+					(page "8")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 605.79 397.51)
+		(size 22.86 10.16)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "6637f3b4-f4d8-426f-9df4-daa96a5d28e9")
+		(property "Sheetname" "Bus protection"
+			(at 605.79 396.7984 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "bus protection.kicad_sch"
+			(at 605.79 408.2546 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "owlsat-2-electric-boogaloo"
+				(path "/3c3979b6-62fa-49ea-998e-dd7f8a4231c8"
+					(page "5")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 483.235 397.51)
+		(size 24.765 12.065)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "8f5120b9-fc39-45a5-a4eb-da3163ad048f")
+		(property "Sheetname" "Watchdog"
+			(at 483.235 396.7984 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "watchdog.kicad_sch"
+			(at 483.235 410.1596 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "owlsat-2-electric-boogaloo"
+				(path "/3c3979b6-62fa-49ea-998e-dd7f8a4231c8"
+					(page "11")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 606.425 377.19)
+		(size 26.035 10.16)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "b75a76e0-fc64-4f19-bc54-50bf4d5c4722")
+		(property "Sheetname" "EUV array"
+			(at 606.425 376.4784 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "EUV.kicad_sch"
+			(at 606.425 387.9346 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "owlsat-2-electric-boogaloo"
+				(path "/3c3979b6-62fa-49ea-998e-dd7f8a4231c8"
+					(page "7")
+				)
+			)
+		)
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
+)

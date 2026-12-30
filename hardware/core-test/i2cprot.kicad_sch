@@ -1,0 +1,3506 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "0306eca8-7152-4111-a7fa-c07ee1a2f32b")
+	(paper "A4")
+	(lib_symbols
+		(symbol "BSS138DWQ:BSS138DWQ"
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "Q"
+				(at 5.08 1.27 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "BSS138DWQ"
+				(at 5.08 -1.27 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" ""
+				(at 5.08 2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Dual NMOS transistor, 6 pin package"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_locked" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "BJT"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "BSS138DWQ_0_1"
+				(polyline
+					(pts
+						(xy 0.254 1.905) (xy 0.254 -1.905)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.254 0) (xy -2.54 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.762 2.286) (xy 0.762 1.27)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.762 0.508) (xy 0.762 -0.508)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.762 -1.27) (xy 0.762 -2.286)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.762 -1.778) (xy 3.302 -1.778) (xy 3.302 1.778) (xy 0.762 1.778)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.016 0) (xy 2.032 0.381) (xy 2.032 -0.381) (xy 1.016 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(circle
+					(center 1.651 0)
+					(radius 2.794)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.54 2.54) (xy 2.54 1.778)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 2.54 1.778)
+					(radius 0.254)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(circle
+					(center 2.54 -1.778)
+					(radius 0.254)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.54 -2.54) (xy 2.54 0) (xy 0.762 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.921 0.381) (xy 3.683 0.381)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 3.302 0.381) (xy 2.921 -0.254) (xy 3.683 -0.254) (xy 3.302 0.381)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "BSS138DWQ_1_1"
+				(pin passive line
+					(at 2.54 -5.08 90)
+					(length 2.54)
+					(name "S"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -5.08 0 0)
+					(length 2.54)
+					(name "G"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 2.54 5.08 270)
+					(length 2.54)
+					(name "D"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "BSS138DWQ_2_1"
+				(pin passive line
+					(at 2.54 5.08 270)
+					(length 2.54)
+					(name "D2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 2.54 -5.08 90)
+					(length 2.54)
+					(name "S2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -5.08 0 0)
+					(length 2.54)
+					(name "G2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Device:C"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0.254)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "C"
+				(at 0.635 2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "C"
+				(at 0.635 -2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" ""
+				(at 0.9652 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Unpolarized capacitor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "cap capacitor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "C_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "C_0_1"
+				(polyline
+					(pts
+						(xy -2.032 0.762) (xy 2.032 0.762)
+					)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -2.032 -0.762) (xy 2.032 -0.762)
+					)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "C_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 2.794)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 2.794)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Device:R"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "R"
+				(at 2.032 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "R"
+				(at 0 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at -1.778 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Resistor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "R res resistor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "R_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "R_0_1"
+				(rectangle
+					(start -1.016 -2.54)
+					(end 1.016 2.54)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "R_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 1.27)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 1.27)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Transistor_BJT:MBT2222ADW1T1"
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "Q"
+				(at 5.08 1.27 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "MBT2222ADW1T1"
+				(at 5.08 -1.27 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" "Package_TO_SOT_SMD:SOT-363_SC-70-6"
+				(at 5.08 2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" "http://www.onsemi.com/pub_link/Collateral/MBT2222ADW1T1-D.PDF"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "600mA IC, 40V Vce, Dual NPN/NPN Transistors, SOT-363"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_locked" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "NPN/NPN Transistor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "SOT?363*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "MBT2222ADW1T1_0_1"
+				(polyline
+					(pts
+						(xy 0.635 1.905) (xy 0.635 -1.905)
+					)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.635 0.635) (xy 2.54 2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.635 0) (xy -2.54 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.635 -0.635) (xy 2.54 -2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 1.27 0)
+					(radius 2.8194)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 -1.778) (xy 1.778 -1.27) (xy 2.286 -2.286) (xy 1.27 -1.778)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+			)
+			(symbol "MBT2222ADW1T1_1_1"
+				(pin passive line
+					(at 2.54 -5.08 90)
+					(length 2.54)
+					(name "E1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -5.08 0 0)
+					(length 2.54)
+					(name "B1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 2.54 5.08 270)
+					(length 2.54)
+					(name "C1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "MBT2222ADW1T1_2_1"
+				(pin passive line
+					(at 2.54 5.08 270)
+					(length 2.54)
+					(name "C2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 2.54 -5.08 90)
+					(length 2.54)
+					(name "E2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -5.08 0 0)
+					(length 2.54)
+					(name "B2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+	)
+	(junction
+		(at 96.52 106.045)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "16848443-5b2f-48e0-afb2-ff02e9cac17a")
+	)
+	(junction
+		(at 154.94 106.045)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "3826ccc1-56de-4f61-81f6-54720141e425")
+	)
+	(junction
+		(at 61.595 88.265)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "6402b0fa-2dd6-4edb-b6cd-6bf9cce0ea2d")
+	)
+	(junction
+		(at 96.52 71.12)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "7323bd34-84b2-44c1-b4d9-0a49aafe7f47")
+	)
+	(junction
+		(at 84.455 60.325)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "73f3d153-b001-4b51-9e16-979126520d74")
+	)
+	(junction
+		(at 154.94 71.12)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "850bdf70-c8f0-456c-a88c-5aaafe324d41")
+	)
+	(junction
+		(at 137.795 100.965)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "882c6253-c7a7-48fa-a1e6-918146fd1bbe")
+	)
+	(junction
+		(at 142.875 60.325)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "91a3e3b5-7d97-4974-8193-a6323bfe52c7")
+	)
+	(junction
+		(at 137.795 114.3)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "98157c68-5faa-43c8-b522-a3bb5abd81b4")
+	)
+	(junction
+		(at 154.94 80.645)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "a29e2fcb-aa5b-43ca-aa23-6228ceae5fb2")
+	)
+	(junction
+		(at 120.015 88.265)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "aa746291-82ad-485d-a4a2-8109b1ef1006")
+	)
+	(junction
+		(at 154.94 76.2)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "b3e206e6-535b-4a59-9fe7-e1f575738b0d")
+	)
+	(junction
+		(at 96.52 80.645)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "ca4bb6f9-ee23-4b6f-af21-80f699e8d06f")
+	)
+	(junction
+		(at 79.375 114.3)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "e5d81c02-9e1c-49e7-94fb-002980272f5f")
+	)
+	(junction
+		(at 79.375 100.965)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "e863f663-f503-4712-85d9-dd91f6dc3f02")
+	)
+	(junction
+		(at 96.52 76.2)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "e947c080-21e4-4bfa-919d-f6abf2dce035")
+	)
+	(junction
+		(at 137.795 76.2)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "eaf00d51-d583-4759-bc90-2f6eee932b07")
+	)
+	(wire
+		(pts
+			(xy 142.875 57.785) (xy 142.875 60.325)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "02cc71e6-9439-4d7a-a02e-26a0f4567c4f")
+	)
+	(wire
+		(pts
+			(xy 69.215 100.965) (xy 79.375 100.965)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "04f0c6d4-e31e-46af-8ce2-6ce29ae2e200")
+	)
+	(wire
+		(pts
+			(xy 79.375 71.12) (xy 79.375 80.645)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "05f4006e-2f3c-4680-a00e-09cd88a720f6")
+	)
+	(wire
+		(pts
+			(xy 96.52 106.045) (xy 96.52 100.965)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1060f519-63da-4cd2-98d0-bb7e838674d6")
+	)
+	(wire
+		(pts
+			(xy 96.52 71.12) (xy 96.52 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "16ab489b-94c8-4f33-93b7-b961a41d754f")
+	)
+	(wire
+		(pts
+			(xy 120.015 60.325) (xy 120.015 88.265)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2686f0c3-706f-411b-ac1c-995131408ae7")
+	)
+	(wire
+		(pts
+			(xy 154.94 106.045) (xy 154.94 100.965)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "28e5cc15-a7c3-4dcd-aba1-9b6ad70681a6")
+	)
+	(wire
+		(pts
+			(xy 137.795 76.2) (xy 137.795 80.645)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2916dd4b-5d9b-4797-85a4-0ae94fe325f5")
+	)
+	(wire
+		(pts
+			(xy 96.52 59.69) (xy 96.52 50.165)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "315f10a2-a274-4ae5-aa57-74870a936517")
+	)
+	(wire
+		(pts
+			(xy 154.94 60.325) (xy 154.94 50.165)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "386da224-2d57-4ebf-b80c-e99d77d29ecb")
+	)
+	(wire
+		(pts
+			(xy 61.595 106.045) (xy 61.595 114.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3e9f3a33-1604-4eb9-9cf3-c13d98154403")
+	)
+	(wire
+		(pts
+			(xy 120.015 88.265) (xy 120.015 95.885)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "46edd8c4-df42-48ab-91c1-bcd9b7067e10")
+	)
+	(wire
+		(pts
+			(xy 159.385 76.2) (xy 154.94 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4bdf2f33-20b5-491a-8146-66a525c805b4")
+	)
+	(wire
+		(pts
+			(xy 89.535 71.12) (xy 96.52 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4daa0c51-98d9-4908-843b-c6958fd9445f")
+	)
+	(wire
+		(pts
+			(xy 147.955 80.645) (xy 154.94 80.645)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4e668b38-51e1-4f8b-856e-ab6f0ac6a1bd")
+	)
+	(wire
+		(pts
+			(xy 84.455 57.785) (xy 84.455 60.325)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4f2f5c42-587e-4f37-8ebe-4b904b47ff70")
+	)
+	(wire
+		(pts
+			(xy 127 88.265) (xy 120.015 88.265)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5ca183bb-2a51-4ad2-a90a-2cb5a745e16d")
+	)
+	(wire
+		(pts
+			(xy 145.415 106.045) (xy 154.94 106.045)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5e0f142f-3d41-4618-8c51-b9b19a435dd5")
+	)
+	(wire
+		(pts
+			(xy 96.52 106.68) (xy 96.52 106.045)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7245b345-db9e-4321-b35d-104c40e258cf")
+	)
+	(wire
+		(pts
+			(xy 120.015 106.045) (xy 120.015 114.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "78ed022f-d636-4051-a5c7-b63a70d6abf5")
+	)
+	(wire
+		(pts
+			(xy 89.535 80.645) (xy 96.52 80.645)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7baf9268-cebe-4760-bc4b-35b9ff9bdfe3")
+	)
+	(wire
+		(pts
+			(xy 76.2 88.265) (xy 84.455 88.265)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "81b08c14-45df-41d4-8fbb-b178be12911a")
+	)
+	(wire
+		(pts
+			(xy 137.795 111.125) (xy 137.795 114.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "888e2600-3191-46d8-97af-afa096b15d8c")
+	)
+	(wire
+		(pts
+			(xy 61.595 60.325) (xy 61.595 88.265)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8addf574-a9d0-463a-b6d9-5602cb17079b")
+	)
+	(wire
+		(pts
+			(xy 96.52 67.31) (xy 96.52 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8ee1481c-9bc2-4939-bb62-6c8c0f88ecfc")
+	)
+	(wire
+		(pts
+			(xy 154.94 71.12) (xy 154.94 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9381abd2-66fb-42cc-b0cc-119422f25028")
+	)
+	(wire
+		(pts
+			(xy 84.455 60.325) (xy 84.455 63.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "94670507-2f3f-4f0d-b4e7-e7ce0603c888")
+	)
+	(wire
+		(pts
+			(xy 100.33 76.2) (xy 96.52 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b62ab009-5031-4b75-b984-11afd94cda3d")
+	)
+	(wire
+		(pts
+			(xy 154.94 76.2) (xy 154.94 80.645)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b9054df2-5c5f-45c4-aa70-2da10eee4324")
+	)
+	(wire
+		(pts
+			(xy 147.955 71.12) (xy 154.94 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bfe504b5-feb6-40a0-b8e3-aba051900052")
+	)
+	(wire
+		(pts
+			(xy 61.595 88.265) (xy 61.595 95.885)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c12f907a-9985-4612-b715-4ba1131c9977")
+	)
+	(wire
+		(pts
+			(xy 120.015 114.3) (xy 137.795 114.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c1ab2674-cd90-4463-8a96-dfa6f416ae32")
+	)
+	(wire
+		(pts
+			(xy 79.375 114.3) (xy 96.52 114.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c99eeda3-30e9-4f7e-b4fb-c9e3dea526a1")
+	)
+	(wire
+		(pts
+			(xy 96.52 50.165) (xy 84.455 50.165)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c9d44438-c171-4c1c-abc2-e9a207ccbf31")
+	)
+	(wire
+		(pts
+			(xy 127.635 100.965) (xy 137.795 100.965)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cd8a5f21-80fb-44bb-9e51-53055b7c668d")
+	)
+	(wire
+		(pts
+			(xy 137.795 114.3) (xy 154.94 114.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cfa83fed-ebdc-42eb-ac9d-62f89c6a4796")
+	)
+	(wire
+		(pts
+			(xy 134.62 76.2) (xy 137.795 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d208b92f-7859-4c2f-ba33-1dbef73bf711")
+	)
+	(wire
+		(pts
+			(xy 61.595 114.3) (xy 79.375 114.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d3938bfb-fe10-420d-ade6-45ab0435a465")
+	)
+	(wire
+		(pts
+			(xy 68.58 88.265) (xy 61.595 88.265)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d4c8a9ff-e2de-4603-8abf-13dc26a1a7e7")
+	)
+	(wire
+		(pts
+			(xy 86.995 106.045) (xy 96.52 106.045)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d69fdeb9-232c-4ae1-b2ac-c6bc08f82423")
+	)
+	(wire
+		(pts
+			(xy 96.52 80.645) (xy 96.52 93.345)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d7c04087-2c81-483d-a2e3-625857b6aa4b")
+	)
+	(wire
+		(pts
+			(xy 142.875 60.325) (xy 142.875 63.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d9c00fdc-fb5c-43c8-9d33-be13510b604b")
+	)
+	(wire
+		(pts
+			(xy 134.62 88.265) (xy 142.875 88.265)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dd43a2dd-d099-4d0c-bb88-205ec0e23670")
+	)
+	(wire
+		(pts
+			(xy 154.94 80.645) (xy 154.94 93.345)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e005c978-67e9-4fcb-8a58-d29efb82390c")
+	)
+	(wire
+		(pts
+			(xy 154.94 106.68) (xy 154.94 106.045)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e4bbd990-d523-444c-9954-ede31ecb8a71")
+	)
+	(wire
+		(pts
+			(xy 120.015 60.325) (xy 142.875 60.325)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e4ead6ed-e501-4b99-9130-4a65ef20f931")
+	)
+	(wire
+		(pts
+			(xy 96.52 76.2) (xy 96.52 80.645)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ed30db46-cefa-4693-9314-888cad13cfe5")
+	)
+	(wire
+		(pts
+			(xy 154.94 50.165) (xy 142.875 50.165)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f546271f-cbc8-4208-a5ce-bedf8573bb1c")
+	)
+	(wire
+		(pts
+			(xy 61.595 60.325) (xy 84.455 60.325)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f66c6b9b-5d11-4e93-8258-02211a833477")
+	)
+	(wire
+		(pts
+			(xy 154.94 67.945) (xy 154.94 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fa05fba8-2892-4403-9d28-3d9cd0c0755f")
+	)
+	(wire
+		(pts
+			(xy 137.795 71.12) (xy 137.795 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fa4910fb-4968-42fa-af1f-fe7a30e16112")
+	)
+	(wire
+		(pts
+			(xy 79.375 111.125) (xy 79.375 114.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fc219aee-276f-48cf-9728-5e0e3d5d1ad5")
+	)
+	(label "3.3v"
+		(at 142.875 50.165 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "1417d81a-6b7e-440f-b941-eeb6d5c33759")
+	)
+	(label "3.3v"
+		(at 79.375 93.345 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "657613fc-858f-433e-8463-ff56fae0aeac")
+	)
+	(label "3.3v"
+		(at 137.795 93.345 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "979720b3-7546-476a-a335-09531b51abf6")
+	)
+	(label "GND"
+		(at 137.795 114.3 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "a63f3640-857c-48b4-990b-df86cb108e51")
+	)
+	(label "3.3v"
+		(at 26.035 21.59 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "aea2a97c-982e-4726-bdaf-68e516e0d327")
+	)
+	(label "GND"
+		(at 79.375 114.3 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "c7590f0b-e2cc-490e-9e42-80bf9b2842a5")
+	)
+	(label "3.3v"
+		(at 84.455 50.165 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "ded1bcc3-2a79-4502-84de-b6171a3b974d")
+	)
+	(hierarchical_label "SDA_PERI"
+		(shape bidirectional)
+		(at 159.385 76.2 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "3263a8b2-b4a6-4413-a7bf-804f15716222")
+	)
+	(hierarchical_label "SCL"
+		(shape input)
+		(at 79.375 76.2 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "99616431-44d4-4b94-86ac-abbc76167682")
+	)
+	(hierarchical_label "V+"
+		(shape input)
+		(at 26.035 21.59 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "9b5933b2-8df6-4314-ace8-2c7c70cc5c63")
+	)
+	(hierarchical_label "SDA"
+		(shape bidirectional)
+		(at 134.62 76.2 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "d66bcf49-8a04-4bd9-a907-a0ea596a8947")
+	)
+	(hierarchical_label "SCL_PERI"
+		(shape output)
+		(at 100.33 76.2 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "da090d9c-949a-411a-a178-8a87d888e508")
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 154.94 110.49 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "02b55a81-b754-4b22-9340-c9cb0684cdda")
+		(property "Reference" "C2"
+			(at 158.75 109.2199 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10n"
+			(at 158.75 111.7599 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+			(at 155.9052 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 154.94 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 154.94 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "e63c855c-8b83-4b9f-a5e5-ed8873faf1d1")
+		)
+		(pin "2"
+			(uuid "702a74ac-f709-43a1-8072-4db6f1dbae17")
+		)
+		(instances
+			(project "core-avionics"
+				(path "/3f1070fc-be5a-45d8-bb2a-b6eff62c045f/5ce3a01b-f87a-4c63-b177-42489cdb97c4"
+					(reference "C61")
+					(unit 1)
+				)
+				(path "/3f1070fc-be5a-45d8-bb2a-b6eff62c045f/7bdd2494-cfc1-4efc-9e48-44b06446fcb1"
+					(reference "C2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 137.795 97.155 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "0bdc6259-3433-431a-b920-85b58011ecd3")
+		(property "Reference" "R7"
+			(at 139.7 95.8849 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100k"
+			(at 139.7 98.4249 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 136.017 97.155 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 137.795 97.155 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 137.795 97.155 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "8597044e-6aed-4bc3-b8df-552453be05c7")
+		)
+		(pin "1"
+			(uuid "71d7c8d1-882c-4ede-a835-44896e912337")
+		)
+		(instances
+			(project "core-avionics"
+				(path "/3f1070fc-be5a-45d8-bb2a-b6eff62c045f/5ce3a01b-f87a-4c63-b177-42489cdb97c4"
+					(reference "R47")
+					(unit 1)
+				)
+				(path "/3f1070fc-be5a-45d8-bb2a-b6eff62c045f/7bdd2494-cfc1-4efc-9e48-44b06446fcb1"
+					(reference "R7")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 142.875 53.975 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "0c7ed470-a214-4c15-b807-037ac3ac6545")
+		(property "Reference" "R8"
+			(at 144.78 52.7049 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10k"
+			(at 144.78 55.2449 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 141.097 53.975 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 142.875 53.975 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 142.875 53.975 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "ca0d23c7-5117-4835-a714-b36adb5f8207")
+		)
+		(pin "1"
+			(uuid "90915cff-cce5-44b5-af85-cf3ac5c895fe")
+		)
+		(instances
+			(project "core-avionics"
+				(path "/3f1070fc-be5a-45d8-bb2a-b6eff62c045f/5ce3a01b-f87a-4c63-b177-42489cdb97c4"
+					(reference "R48")
+					(unit 1)
+				)
+				(path "/3f1070fc-be5a-45d8-bb2a-b6eff62c045f/7bdd2494-cfc1-4efc-9e48-44b06446fcb1"
+					(reference "R8")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 154.94 97.155 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "1423f34a-745c-442c-8ba0-82aefb6d42fb")
+		(property "Reference" "R10"
+			(at 157.48 95.8849 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "200k"
+			(at 157.48 98.4249 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 153.162 97.155 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 154.94 97.155 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 154.94 97.155 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "53c10d87-1e9e-4c07-a90a-b693d3b6a7de")
+		)
+		(pin "2"
+			(uuid "11eb6070-61e0-4735-96b1-09f4d9c960b4")
+		)
+		(instances
+			(project "core-avionics"
+				(path "/3f1070fc-be5a-45d8-bb2a-b6eff62c045f/5ce3a01b-f87a-4c63-b177-42489cdb97c4"
+					(reference "R50")
+					(unit 1)
+				)
+				(path "/3f1070fc-be5a-45d8-bb2a-b6eff62c045f/7bdd2494-cfc1-4efc-9e48-44b06446fcb1"
+					(reference "R10")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "BSS138DWQ:BSS138DWQ")
+		(at 64.135 100.965 0)
+		(mirror y)
+		(unit 2)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "1e07e766-8963-40e9-8edd-0fe73d361d65")
+		(property "Reference" "Q2"
+			(at 58.42 99.6949 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "BSS138DWQ"
+			(at 58.42 102.2349 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-363_SC-70-6"
+			(at 59.055 98.425 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 64.135 100.965 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Dual NMOS transistor, 6 pin package"
+			(at 64.135 100.965 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "5"
+			(uuid "253387f9-f78f-4fc2-acd9-d77cf51eacb7")
+		)
+		(pin "3"
+			(uuid "1ec92ec6-d22f-4a9e-b8a6-5a2213a70ebc")
+		)
+		(pin "1"
+			(uuid "d5999c22-36c2-4f50-b658-4ab35fb747a4")
+		)
+		(pin "2"
+			(uuid "b10ece2f-3bf6-415a-bce3-1a54feff529d")
+		)
+		(pin "6"
+			(uuid "155bfabd-bec5-47f2-b15c-d4f7ec57c045")
+		)
+		(pin "4"
+			(uuid "003d0a5d-9375-420b-8bc7-6347a8771df7")
+		)
+		(instances
+			(project "core-avionics"
+				(path "/3f1070fc-be5a-45d8-bb2a-b6eff62c045f/5ce3a01b-f87a-4c63-b177-42489cdb97c4"
+					(reference "Q8")
+					(unit 2)
+				)
+				(path "/3f1070fc-be5a-45d8-bb2a-b6eff62c045f/7bdd2494-cfc1-4efc-9e48-44b06446fcb1"
+					(reference "Q2")
+					(unit 2)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Transistor_BJT:MBT2222ADW1T1")
+		(at 84.455 83.185 270)
+		(mirror x)
+		(unit 2)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "2ff1f912-e414-4dd2-b9a7-faa1f5208fde")
+		(property "Reference" "Q1"
+			(at 88.265 77.47 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "MBT2222ADW1T1"
+			(at 88.265 74.93 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-363_SC-70-6"
+			(at 86.995 78.105 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "http://www.onsemi.com/pub_link/Collateral/MBT2222ADW1T1-D.PDF"
+			(at 84.455 83.185 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "600mA IC, 40V Vce, Dual NPN/NPN Transistors, SOT-363"
+			(at 84.455 83.185 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "6"
+			(uuid "a20ab771-cefb-4d55-a2b2-809f87bda549")
+		)
+		(pin "4"
+			(uuid "7c659564-cc6d-4367-ad46-f774440f0b05")
+		)
+		(pin "5"
+			(uuid "24ca239b-8b1b-47fb-bf61-8289aef3ed5b")
+		)
+		(pin "1"
+			(uuid "cbacb0c7-b492-481f-aa4b-164d8aa73f9f")
+		)
+		(pin "2"
+			(uuid "8e82e6a7-f6a1-4763-ac8a-fd95db6cbdd6")
+		)
+		(pin "3"
+			(uuid "7577942d-a464-4b3a-b09e-d72d5fcf54ab")
+		)
+		(instances
+			(project "core-avionics"
+				(path "/3f1070fc-be5a-45d8-bb2a-b6eff62c045f/5ce3a01b-f87a-4c63-b177-42489cdb97c4"
+					(reference "Q10")
+					(unit 2)
+				)
+				(path "/3f1070fc-be5a-45d8-bb2a-b6eff62c045f/7bdd2494-cfc1-4efc-9e48-44b06446fcb1"
+					(reference "Q1")
+					(unit 2)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Transistor_BJT:MBT2222ADW1T1")
+		(at 142.875 83.185 270)
+		(mirror x)
+		(unit 2)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "38bfb62a-22c0-4318-bdff-305523178d80")
+		(property "Reference" "Q4"
+			(at 146.685 77.47 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "MBT2222ADW1T1"
+			(at 146.685 74.93 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-363_SC-70-6"
+			(at 145.415 78.105 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "http://www.onsemi.com/pub_link/Collateral/MBT2222ADW1T1-D.PDF"
+			(at 142.875 83.185 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "600mA IC, 40V Vce, Dual NPN/NPN Transistors, SOT-363"
+			(at 142.875 83.185 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "6"
+			(uuid "a20ab771-cefb-4d55-a2b2-809f87bda54a")
+		)
+		(pin "4"
+			(uuid "c5a0ca46-e5c7-4851-9de2-5d420dce5ab7")
+		)
+		(pin "5"
+			(uuid "2ce8a628-0931-4f21-b2c0-6f483132e9fa")
+		)
+		(pin "1"
+			(uuid "cbacb0c7-b492-481f-aa4b-164d8aa73fa0")
+		)
+		(pin "2"
+			(uuid "8e82e6a7-f6a1-4763-ac8a-fd95db6cbdd7")
+		)
+		(pin "3"
+			(uuid "bedcf0dd-d4fe-4cd8-ac3c-f4e284313d02")
+		)
+		(instances
+			(project "core-avionics"
+				(path "/3f1070fc-be5a-45d8-bb2a-b6eff62c045f/5ce3a01b-f87a-4c63-b177-42489cdb97c4"
+					(reference "Q13")
+					(unit 2)
+				)
+				(path "/3f1070fc-be5a-45d8-bb2a-b6eff62c045f/7bdd2494-cfc1-4efc-9e48-44b06446fcb1"
+					(reference "Q4")
+					(unit 2)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 72.39 88.265 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "607eeff4-84d0-4fb3-b33a-1b0d6b4748ea")
+		(property "Reference" "R2"
+			(at 72.39 82.55 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "680"
+			(at 72.39 85.09 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 72.39 90.043 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 72.39 88.265 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 72.39 88.265 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "907610e9-245e-4129-bc72-bff563677b6e")
+		)
+		(pin "2"
+			(uuid "65ba7766-800c-454d-af6c-fa9b4b93f2c3")
+		)
+		(instances
+			(project "core-avionics"
+				(path "/3f1070fc-be5a-45d8-bb2a-b6eff62c045f/5ce3a01b-f87a-4c63-b177-42489cdb97c4"
+					(reference "R41")
+					(unit 1)
+				)
+				(path "/3f1070fc-be5a-45d8-bb2a-b6eff62c045f/7bdd2494-cfc1-4efc-9e48-44b06446fcb1"
+					(reference "R2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "BSS138DWQ:BSS138DWQ")
+		(at 140.335 106.045 0)
+		(mirror y)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "7c8254f2-76c9-4120-bbea-de51660cf4b8")
+		(property "Reference" "Q3"
+			(at 133.985 104.7749 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "BSS138DWQ"
+			(at 133.985 107.3149 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-363_SC-70-6"
+			(at 135.255 103.505 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 140.335 106.045 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Dual NMOS transistor, 6 pin package"
+			(at 140.335 106.045 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "5"
+			(uuid "41bfa5a3-a0ee-4503-a869-9a692dc1926a")
+		)
+		(pin "3"
+			(uuid "3876af04-f5c0-43f6-b5ce-db5b4b15e5c6")
+		)
+		(pin "1"
+			(uuid "30c8698e-56da-4d95-9435-862f234982c9")
+		)
+		(pin "2"
+			(uuid "1414a92f-1626-4dbd-8336-d4708565be0f")
+		)
+		(pin "6"
+			(uuid "eb7eace3-f4ee-439d-a047-0103e7c315f4")
+		)
+		(pin "4"
+			(uuid "b75f9195-75fb-48a8-9d31-fca9c98eb1a6")
+		)
+		(instances
+			(project "core-avionics"
+				(path "/3f1070fc-be5a-45d8-bb2a-b6eff62c045f/5ce3a01b-f87a-4c63-b177-42489cdb97c4"
+					(reference "Q11")
+					(unit 1)
+				)
+				(path "/3f1070fc-be5a-45d8-bb2a-b6eff62c045f/7bdd2494-cfc1-4efc-9e48-44b06446fcb1"
+					(reference "Q3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 130.81 88.265 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "8e63d0c5-a871-4d3d-98c1-c2dd85bb341a")
+		(property "Reference" "R6"
+			(at 130.81 82.55 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "680"
+			(at 130.81 85.09 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 130.81 90.043 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 130.81 88.265 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 130.81 88.265 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "6f26be26-a208-47d0-b860-6ece3235cebd")
+		)
+		(pin "2"
+			(uuid "730ead93-2794-481c-86db-4b282ab5ee38")
+		)
+		(instances
+			(project "core-avionics"
+				(path "/3f1070fc-be5a-45d8-bb2a-b6eff62c045f/5ce3a01b-f87a-4c63-b177-42489cdb97c4"
+					(reference "R46")
+					(unit 1)
+				)
+				(path "/3f1070fc-be5a-45d8-bb2a-b6eff62c045f/7bdd2494-cfc1-4efc-9e48-44b06446fcb1"
+					(reference "R6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 96.52 97.155 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "a37746f1-389b-43cc-b49d-8395052f769c")
+		(property "Reference" "R1"
+			(at 99.06 95.8849 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "200k"
+			(at 99.06 98.4249 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 94.742 97.155 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 96.52 97.155 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 96.52 97.155 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "03756239-95eb-4e9b-878d-1eef5feb9dc6")
+		)
+		(pin "2"
+			(uuid "d49a6101-822f-463f-9fef-339597686118")
+		)
+		(instances
+			(project "core-avionics"
+				(path "/3f1070fc-be5a-45d8-bb2a-b6eff62c045f/5ce3a01b-f87a-4c63-b177-42489cdb97c4"
+					(reference "R45")
+					(unit 1)
+				)
+				(path "/3f1070fc-be5a-45d8-bb2a-b6eff62c045f/7bdd2494-cfc1-4efc-9e48-44b06446fcb1"
+					(reference "R1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "BSS138DWQ:BSS138DWQ")
+		(at 122.555 100.965 0)
+		(mirror y)
+		(unit 2)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "b2c7c75b-11f1-4593-ab13-f5b43710c7b6")
+		(property "Reference" "Q3"
+			(at 116.84 99.6949 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "BSS138DWQ"
+			(at 116.84 102.2349 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-363_SC-70-6"
+			(at 117.475 98.425 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 122.555 100.965 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Dual NMOS transistor, 6 pin package"
+			(at 122.555 100.965 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "5"
+			(uuid "14377eab-f951-4bf2-8f5e-1c0b2cb2870f")
+		)
+		(pin "3"
+			(uuid "a84363b4-faf1-446a-9eac-b3953b4d7d22")
+		)
+		(pin "1"
+			(uuid "d5999c22-36c2-4f50-b658-4ab35fb747a5")
+		)
+		(pin "2"
+			(uuid "b10ece2f-3bf6-415a-bce3-1a54feff529e")
+		)
+		(pin "6"
+			(uuid "155bfabd-bec5-47f2-b15c-d4f7ec57c046")
+		)
+		(pin "4"
+			(uuid "6bdb3522-8acf-4f82-a9d7-f72cbc34c410")
+		)
+		(instances
+			(project "core-avionics"
+				(path "/3f1070fc-be5a-45d8-bb2a-b6eff62c045f/5ce3a01b-f87a-4c63-b177-42489cdb97c4"
+					(reference "Q11")
+					(unit 2)
+				)
+				(path "/3f1070fc-be5a-45d8-bb2a-b6eff62c045f/7bdd2494-cfc1-4efc-9e48-44b06446fcb1"
+					(reference "Q3")
+					(unit 2)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 154.94 64.135 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "c6d55cb5-0951-48a8-8ca7-11933e42ee28")
+		(property "Reference" "R9"
+			(at 157.48 62.8649 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10k"
+			(at 157.48 65.4049 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 153.162 64.135 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 154.94 64.135 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 154.94 64.135 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d7568944-f846-4d28-b3d8-48acd6edc82d")
+		)
+		(pin "2"
+			(uuid "1ad41c0a-4330-4fb6-8d9f-31a056cc1795")
+		)
+		(instances
+			(project "core-avionics"
+				(path "/3f1070fc-be5a-45d8-bb2a-b6eff62c045f/5ce3a01b-f87a-4c63-b177-42489cdb97c4"
+					(reference "R49")
+					(unit 1)
+				)
+				(path "/3f1070fc-be5a-45d8-bb2a-b6eff62c045f/7bdd2494-cfc1-4efc-9e48-44b06446fcb1"
+					(reference "R9")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 96.52 110.49 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "cbf315c2-a6c5-41b0-8383-1610645f4ae4")
+		(property "Reference" "C1"
+			(at 100.33 109.2199 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10n"
+			(at 100.33 111.7599 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric_Pad0.74x0.62mm_HandSolder"
+			(at 97.4852 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 96.52 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 96.52 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "f3411abc-837e-4740-80f1-733fbe47086a")
+		)
+		(pin "2"
+			(uuid "11403cd8-a681-440d-831d-70d59d566e65")
+		)
+		(instances
+			(project "core-avionics"
+				(path "/3f1070fc-be5a-45d8-bb2a-b6eff62c045f/5ce3a01b-f87a-4c63-b177-42489cdb97c4"
+					(reference "C60")
+					(unit 1)
+				)
+				(path "/3f1070fc-be5a-45d8-bb2a-b6eff62c045f/7bdd2494-cfc1-4efc-9e48-44b06446fcb1"
+					(reference "C1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Transistor_BJT:MBT2222ADW1T1")
+		(at 142.875 68.58 90)
+		(mirror x)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "ea9b501c-9b2c-41a4-b311-9c2795b6e961")
+		(property "Reference" "Q4"
+			(at 133.35 63.5 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "MBT2222ADW1T1"
+			(at 133.35 66.04 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-363_SC-70-6"
+			(at 140.335 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "http://www.onsemi.com/pub_link/Collateral/MBT2222ADW1T1-D.PDF"
+			(at 142.875 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "600mA IC, 40V Vce, Dual NPN/NPN Transistors, SOT-363"
+			(at 142.875 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "6"
+			(uuid "927d8aa6-9237-4f3b-ba86-d1bbc9f95a60")
+		)
+		(pin "4"
+			(uuid "c4008198-d147-48b6-a56f-357dca7f8448")
+		)
+		(pin "5"
+			(uuid "62ec2ff8-ec32-4578-950c-4f3bca09f210")
+		)
+		(pin "1"
+			(uuid "fded80b4-2f22-4ee0-b35c-fdc7749dfbb0")
+		)
+		(pin "2"
+			(uuid "2c2aaee9-82e7-41e1-9bdf-266b1acd2820")
+		)
+		(pin "3"
+			(uuid "0ae62dd8-d14a-476f-8bb3-73b376dda105")
+		)
+		(instances
+			(project "core-avionics"
+				(path "/3f1070fc-be5a-45d8-bb2a-b6eff62c045f/5ce3a01b-f87a-4c63-b177-42489cdb97c4"
+					(reference "Q13")
+					(unit 1)
+				)
+				(path "/3f1070fc-be5a-45d8-bb2a-b6eff62c045f/7bdd2494-cfc1-4efc-9e48-44b06446fcb1"
+					(reference "Q4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Transistor_BJT:MBT2222ADW1T1")
+		(at 84.455 68.58 90)
+		(mirror x)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "ed615836-f7d1-4bc3-8966-059b8390198e")
+		(property "Reference" "Q1"
+			(at 74.93 63.5 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "MBT2222ADW1T1"
+			(at 74.93 66.04 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-363_SC-70-6"
+			(at 81.915 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "http://www.onsemi.com/pub_link/Collateral/MBT2222ADW1T1-D.PDF"
+			(at 84.455 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "600mA IC, 40V Vce, Dual NPN/NPN Transistors, SOT-363"
+			(at 84.455 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "6"
+			(uuid "8342e65d-1070-426f-98d1-ca4e861e2276")
+		)
+		(pin "4"
+			(uuid "c4008198-d147-48b6-a56f-357dca7f8449")
+		)
+		(pin "5"
+			(uuid "62ec2ff8-ec32-4578-950c-4f3bca09f211")
+		)
+		(pin "1"
+			(uuid "720ff009-99f6-4d53-9f43-8b2a8e40ac49")
+		)
+		(pin "2"
+			(uuid "3cc88927-e9fc-41c4-8108-3985d910c3f7")
+		)
+		(pin "3"
+			(uuid "0ae62dd8-d14a-476f-8bb3-73b376dda106")
+		)
+		(instances
+			(project "core-avionics"
+				(path "/3f1070fc-be5a-45d8-bb2a-b6eff62c045f/5ce3a01b-f87a-4c63-b177-42489cdb97c4"
+					(reference "Q10")
+					(unit 1)
+				)
+				(path "/3f1070fc-be5a-45d8-bb2a-b6eff62c045f/7bdd2494-cfc1-4efc-9e48-44b06446fcb1"
+					(reference "Q1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "BSS138DWQ:BSS138DWQ")
+		(at 81.915 106.045 0)
+		(mirror y)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "f460567b-9993-4666-ba68-36603d2b5952")
+		(property "Reference" "Q2"
+			(at 75.565 104.7749 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "BSS138DWQ"
+			(at 75.565 107.3149 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-363_SC-70-6"
+			(at 76.835 103.505 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 81.915 106.045 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Dual NMOS transistor, 6 pin package"
+			(at 81.915 106.045 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "5"
+			(uuid "41bfa5a3-a0ee-4503-a869-9a692dc1926b")
+		)
+		(pin "3"
+			(uuid "3876af04-f5c0-43f6-b5ce-db5b4b15e5c7")
+		)
+		(pin "1"
+			(uuid "61501975-0107-4b12-aa39-6490336bf42b")
+		)
+		(pin "2"
+			(uuid "50d26477-9f29-4c6e-ab30-f74d2d7e8af1")
+		)
+		(pin "6"
+			(uuid "31f61c1b-9f36-479f-814b-ee1fb57128ed")
+		)
+		(pin "4"
+			(uuid "b75f9195-75fb-48a8-9d31-fca9c98eb1a7")
+		)
+		(instances
+			(project "core-avionics"
+				(path "/3f1070fc-be5a-45d8-bb2a-b6eff62c045f/5ce3a01b-f87a-4c63-b177-42489cdb97c4"
+					(reference "Q8")
+					(unit 1)
+				)
+				(path "/3f1070fc-be5a-45d8-bb2a-b6eff62c045f/7bdd2494-cfc1-4efc-9e48-44b06446fcb1"
+					(reference "Q2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 79.375 97.155 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "fbb7ef6f-1c08-4d97-a0e4-2e28e2f2afba")
+		(property "Reference" "R5"
+			(at 81.28 95.8849 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100k"
+			(at 81.28 98.4249 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 77.597 97.155 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 79.375 97.155 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 79.375 97.155 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "baeb7b74-4a43-45ec-bf03-d9fa2dac5979")
+		)
+		(pin "1"
+			(uuid "178ab039-4fe1-4a2b-9bd1-9a4faebce207")
+		)
+		(instances
+			(project "core-avionics"
+				(path "/3f1070fc-be5a-45d8-bb2a-b6eff62c045f/5ce3a01b-f87a-4c63-b177-42489cdb97c4"
+					(reference "R42")
+					(unit 1)
+				)
+				(path "/3f1070fc-be5a-45d8-bb2a-b6eff62c045f/7bdd2494-cfc1-4efc-9e48-44b06446fcb1"
+					(reference "R5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 96.52 63.5 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "fbf02d41-95ad-4100-ab49-48d98f1042d9")
+		(property "Reference" "R3"
+			(at 99.06 62.2299 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10k"
+			(at 99.06 64.7699 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 94.742 63.5 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 96.52 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 96.52 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "0b0bfe73-00a8-4a58-9bab-883bde19abd2")
+		)
+		(pin "2"
+			(uuid "ce6901ec-33ad-471e-bd41-5c63d1742fd6")
+		)
+		(instances
+			(project "core-avionics"
+				(path "/3f1070fc-be5a-45d8-bb2a-b6eff62c045f/5ce3a01b-f87a-4c63-b177-42489cdb97c4"
+					(reference "R44")
+					(unit 1)
+				)
+				(path "/3f1070fc-be5a-45d8-bb2a-b6eff62c045f/7bdd2494-cfc1-4efc-9e48-44b06446fcb1"
+					(reference "R3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 84.455 53.975 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "fefec96c-03b5-4d7b-96ad-d1ec652d2383")
+		(property "Reference" "R4"
+			(at 86.36 52.7049 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10k"
+			(at 86.36 55.2449 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 82.677 53.975 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 84.455 53.975 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 84.455 53.975 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "f4697f99-264c-4d6b-9d52-58dd8c6114ac")
+		)
+		(pin "1"
+			(uuid "78648e52-104f-4730-877e-61804b687c94")
+		)
+		(instances
+			(project "core-avionics"
+				(path "/3f1070fc-be5a-45d8-bb2a-b6eff62c045f/5ce3a01b-f87a-4c63-b177-42489cdb97c4"
+					(reference "R43")
+					(unit 1)
+				)
+				(path "/3f1070fc-be5a-45d8-bb2a-b6eff62c045f/7bdd2494-cfc1-4efc-9e48-44b06446fcb1"
+					(reference "R4")
+					(unit 1)
+				)
+			)
+		)
+	)
+)

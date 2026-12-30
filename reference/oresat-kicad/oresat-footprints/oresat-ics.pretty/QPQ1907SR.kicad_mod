@@ -1,0 +1,232 @@
+(footprint "QPQ1907SR"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "QPQ1907SR-2")
+	(tags "Filter")
+	(property "Reference" "FL**"
+		(at 0.35 1.15 0)
+		(layer "F.SilkS")
+		(uuid "9d047daf-ff49-420a-b6f7-2ad5766061fd")
+		(effects
+			(font
+				(size 0.5 0.5)
+				(thickness 0.125)
+			)
+		)
+	)
+	(property "Value" "QPQ1907SR"
+		(at -2.725 -3.525 0)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "3f8e207c-9d29-45f2-8304-cb043ac300ab")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.254)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "92e7bcb8-66d8-4de3-ab04-385451c4aae3")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "12b077cc-46db-4547-8a4e-6fc34899b596")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -0.7 -0.6)
+		(end -0.4 -0.6)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "dc3c4c7a-5e2a-4562-b150-8f3fa2f64e04")
+	)
+	(fp_line
+		(start -0.7 -0.4)
+		(end -0.7 -0.6)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "399d6f13-f876-4678-b390-4595fd2ce112")
+	)
+	(fp_line
+		(start -0.7 0.4)
+		(end -0.7 0.6)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "fd51fc9b-18fe-40f8-9b9c-48bf5c84b7b6")
+	)
+	(fp_line
+		(start -0.7 0.6)
+		(end -0.4 0.6)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "6fa390e7-868f-44ac-a6a3-25cb068904e4")
+	)
+	(fp_line
+		(start -0.7 1)
+		(end -0.7 1)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "6cd01a33-817f-47bf-863d-39c82b3e67cb")
+	)
+	(fp_line
+		(start -0.6 1)
+		(end -0.6 1)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "0a83dad8-cf6e-4be4-9e98-ecdf356b05fe")
+	)
+	(fp_arc
+		(start -0.7 1)
+		(mid -0.65 0.95)
+		(end -0.6 1)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "9d6244bc-a885-463d-b027-5559be1539ed")
+	)
+	(fp_arc
+		(start -0.6 1)
+		(mid -0.65 1.05)
+		(end -0.7 1)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "f6b8cdc9-ce32-468d-89e4-20f4436c1973")
+	)
+	(fp_rect
+		(start -0.9 -0.85)
+		(end 0.95 0.85)
+		(stroke
+			(width 0.01)
+			(type default)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "332dfef4-2c4b-4991-a3f1-c5752d25f062")
+	)
+	(fp_line
+		(start -0.7 -0.6)
+		(end -0.7 0.6)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "a2d1a59c-cf92-4cac-a08d-9a6564e98f9a")
+	)
+	(fp_line
+		(start -0.7 0.6)
+		(end 0.7 0.6)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "199529fd-d246-4abe-88f0-3d959de2eafa")
+	)
+	(fp_line
+		(start 0.7 -0.6)
+		(end -0.7 -0.6)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "6b6d9c9c-1ec1-4a64-9a10-601b37035258")
+	)
+	(fp_line
+		(start 0.7 0.6)
+		(end 0.7 -0.6)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "bb88803c-58d9-49de-8595-79ba1abbb655")
+	)
+	(pad "1" smd rect
+		(at -0.495 0)
+		(size 0.254 0.33)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "34dfb47c-8430-425b-b918-7f0e0805e184")
+	)
+	(pad "2" smd rect
+		(at 0 0.286)
+		(size 0.254 0.33)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "23d1bfb7-aeab-4a65-8a6c-c769f699f44b")
+	)
+	(pad "3" smd rect
+		(at 0.495 0.286)
+		(size 0.254 0.33)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "7eb27a4c-092a-4d4a-af79-e6e4364f7558")
+	)
+	(pad "4" smd rect
+		(at 0.495 -0.286)
+		(size 0.254 0.33)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "c82460cd-2af3-456f-90a1-000d36fe0901")
+	)
+	(pad "5" smd rect
+		(at 0 -0.286)
+		(size 0.254 0.33)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "fb24bdd1-9d65-4ee7-8285-bf28bcc786e0")
+	)
+	(embedded_fonts no)
+	(model "QPQ1907SR.stp"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

@@ -1,0 +1,380 @@
+(kicad_sch
+	(version 20231120)
+	(generator "eeschema")
+	(generator_version "8.0")
+	(uuid "e3ac22ea-6806-4807-a025-571315789c25")
+	(paper "USLetter")
+	(title_block
+		(title "Obi Wan Computer")
+		(date "2024-06-07")
+		(rev "A")
+		(company "Ruchir Kavulli, Luke Titi, Michael Lyle")
+		(comment 1 "Derived from PyCubed Mainboard v5")
+		(comment 2 "NOTE: Components labeled \"do not install\" (DNI) are not populated by default")
+	)
+	(lib_symbols)
+	(text "The Obi Wan Computer was developed by students at Oakwood High School\nunder the direction of Michael Lyle.  It is based on the PyCubed project\nby Maximillian Holliday, released under the\nCreative Commons Attribution-ShareAlike 4.0 International License.\n\nLikewise, this work, Obi Wan Computer © 2023-2025 by the NyanSat Project\nis licensed under CC BY-SA 4.0. To view a copy of this license, visit \nhttps://creativecommons.org/licenses/by-sa/4.0/"
+		(exclude_from_sim no)
+		(at 17.526 32.004 0)
+		(effects
+			(font
+				(size 2.54 2.54)
+			)
+			(justify left)
+			(href "https://creativecommons.org/licenses/by-sa/4.0/")
+		)
+		(uuid "0131440c-1935-4822-9b59-2cb358bf1967")
+	)
+	(text "GND is ground reference for components on the schematic. \nPACKNEG is the negative terminal of the battery board.\n\nXXX need more master info here"
+		(exclude_from_sim no)
+		(at 153.162 157.734 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "9369ca93-d712-4852-86c1-8d6813170df1")
+	)
+	(text "XXX: Waiting for: Radio Characterization and master power gating circut\n"
+		(exclude_from_sim no)
+		(at 87.884 181.864 0)
+		(effects
+			(font
+				(size 2.54 2.54)
+			)
+		)
+		(uuid "aa3ef535-23e9-4653-9555-99e2e8087c2d")
+	)
+	(text "Links to other schematic pages:"
+		(exclude_from_sim no)
+		(at 89.789 56.007 0)
+		(effects
+			(font
+				(size 2.159 2.159)
+			)
+			(justify left bottom)
+		)
+		(uuid "b669ca96-4ebf-469d-9e3f-fbd0dde75e0e")
+	)
+	(text "Documentation of conventions and other information:"
+		(exclude_from_sim no)
+		(at 161.544 151.384 0)
+		(effects
+			(font
+				(size 2.159 2.159)
+			)
+			(justify left bottom)
+		)
+		(uuid "bf308f1a-c3b2-4973-ae4b-8ac997a179fe")
+	)
+	(sheet
+		(at 43.815 62.865)
+		(size 30.48 20.32)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "00000000-0000-0000-0000-00005cec5a72")
+		(property "Sheetname" "Avionics"
+			(at 43.815 61.5184 0)
+			(effects
+				(font
+					(size 2.54 2.54)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "Avionics.kicad_sch"
+			(at 43.815 84.2776 0)
+			(effects
+				(font
+					(size 2.54 2.54)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "mainboard"
+				(path "/e3ac22ea-6806-4807-a025-571315789c25"
+					(page "5")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 141.605 62.865)
+		(size 30.48 20.32)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "00000000-0000-0000-0000-00005cec5dde")
+		(property "Sheetname" "Power"
+			(at 141.605 61.5184 0)
+			(effects
+				(font
+					(size 2.54 2.54)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "Power.kicad_sch"
+			(at 141.605 84.2776 0)
+			(effects
+				(font
+					(size 2.54 2.54)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "mainboard"
+				(path "/e3ac22ea-6806-4807-a025-571315789c25"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 92.075 62.865)
+		(size 30.48 20.32)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "00000000-0000-0000-0000-00005cec60eb")
+		(property "Sheetname" "Connectors"
+			(at 92.075 61.5184 0)
+			(effects
+				(font
+					(size 2.54 2.54)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "Connectors.kicad_sch"
+			(at 92.075 84.2776 0)
+			(effects
+				(font
+					(size 2.54 2.54)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "mainboard"
+				(path "/e3ac22ea-6806-4807-a025-571315789c25"
+					(page "9")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 106.68 95.25)
+		(size 30.48 20.32)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "00000000-0000-0000-0000-00005cec6281")
+		(property "Sheetname" "RF and GPS"
+			(at 106.68 93.9034 0)
+			(effects
+				(font
+					(size 2.54 2.54)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "RF_and_GPS.kicad_sch"
+			(at 106.68 116.6626 0)
+			(effects
+				(font
+					(size 2.54 2.54)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "mainboard"
+				(path "/e3ac22ea-6806-4807-a025-571315789c25"
+					(page "8")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 187.325 62.865)
+		(size 30.48 20.32)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "00000000-0000-0000-0000-00005cec6476")
+		(property "Sheetname" "Burn Wires"
+			(at 187.325 61.5184 0)
+			(effects
+				(font
+					(size 2.54 2.54)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "Burn_Wires.kicad_sch"
+			(at 187.325 84.2776 0)
+			(effects
+				(font
+					(size 2.54 2.54)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "mainboard"
+				(path "/e3ac22ea-6806-4807-a025-571315789c25"
+					(page "7")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 43.18 95.885)
+		(size 30.48 20.32)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "00000000-0000-0000-0000-00005ede7915")
+		(property "Sheetname" "Bus Protection"
+			(at 43.18 94.5384 0)
+			(effects
+				(font
+					(size 2.54 2.54)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "Bus_Protection.kicad_sch"
+			(at 43.18 117.2976 0)
+			(effects
+				(font
+					(size 2.54 2.54)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "mainboard"
+				(path "/e3ac22ea-6806-4807-a025-571315789c25"
+					(page "6")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 43.815 136.525)
+		(size 30.48 20.32)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "0ba89562-211f-497f-9372-6f77bd1df388")
+		(property "Sheetname" "Power Supervisor and Watch Dog"
+			(at 43.815 135.1784 0)
+			(effects
+				(font
+					(size 2.54 2.54)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "Power_Supervisor_and_Watch_Dog.kicad_sch"
+			(at 43.815 157.9376 0)
+			(effects
+				(font
+					(size 2.54 2.54)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "mainboard"
+				(path "/e3ac22ea-6806-4807-a025-571315789c25"
+					(page "3")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 167.005 95.25)
+		(size 31.115 20.32)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "5728bec1-e38c-4cf8-8d7a-17e9d882a72f")
+		(property "Sheetname" "Solar Chargers"
+			(at 167.005 93.9034 0)
+			(effects
+				(font
+					(size 2.54 2.54)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "solarchargers.kicad_sch"
+			(at 167.005 116.6626 0)
+			(effects
+				(font
+					(size 2.54 2.54)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "mainboard"
+				(path "/e3ac22ea-6806-4807-a025-571315789c25"
+					(page "4")
+				)
+			)
+		)
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+)

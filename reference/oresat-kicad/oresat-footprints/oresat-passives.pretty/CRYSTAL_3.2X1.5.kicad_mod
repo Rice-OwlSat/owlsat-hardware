@@ -1,0 +1,144 @@
+(footprint "CRYSTAL_3.2X1.5"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(property "Reference" "REF**"
+		(at -0.53125 -1 0)
+		(layer "F.SilkS")
+		(uuid "e1a079b1-06cf-492a-b415-90240f0af9b4")
+		(effects
+			(font
+				(size 0.56 0.56)
+				(thickness 0.12)
+			)
+			(justify left bottom)
+		)
+	)
+	(property "Value" "Crystal"
+		(at -2.48125 2.125 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "9277bb5c-411f-4b1b-9b28-4b3660c3b974")
+		(effects
+			(font
+				(size 0.89408 0.89408)
+				(thickness 0.12192)
+			)
+			(justify left bottom)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "d8329113-38c5-4901-9bdf-d911c2d5013a")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" "Two pin crystal"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "cfca660e-f13e-4fc6-8a07-4ee074f9eb02")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(sheetname "OSD3358: SIP B")
+	(sheetfile "oresat-c3-sch-osd3358-usb-xtal.kicad_sch")
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -0.53125 -0.796875)
+		(end 0.53125 -0.796875)
+		(stroke
+			(width 0.127)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "2189ef30-8395-49bd-9879-0554eb495c67")
+	)
+	(fp_line
+		(start -0.53125 0.796875)
+		(end -0.53125 -0.796875)
+		(stroke
+			(width 0.127)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "6950d7ae-9ec9-4b03-afc6-46de04393126")
+	)
+	(fp_line
+		(start 0.53125 -0.796875)
+		(end 0.53125 0.796875)
+		(stroke
+			(width 0.127)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "aa707899-9608-4151-8a92-753c6b6328e5")
+	)
+	(fp_line
+		(start 0.53125 0.796875)
+		(end -0.53125 0.796875)
+		(stroke
+			(width 0.127)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "c0b24700-e054-46df-b9c1-9eddd79f1dbe")
+	)
+	(fp_rect
+		(start -1.85 -1)
+		(end 1.85 1)
+		(stroke
+			(width 0.01)
+			(type default)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "96c09b5b-60a7-4152-99d4-6b2b54d82c0a")
+	)
+	(fp_rect
+		(start -1.6 -0.75)
+		(end 1.6 0.75)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "d0e44adc-46e7-450c-84ec-3be897dec4ef")
+	)
+	(pad "1" smd rect
+		(at -1.25 0)
+		(size 1.1 1.9)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(thermal_bridge_angle 0)
+		(uuid "ff7efa09-0b83-4037-adbd-f7798e662d9f")
+	)
+	(pad "2" smd rect
+		(at 1.25 0)
+		(size 1.1 1.9)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(thermal_bridge_angle 0)
+		(uuid "028dcf3b-494d-4ff5-a94b-38864e1a3cd3")
+	)
+	(embedded_fonts no)
+	(model "${ORESAT_LIBRARIES}/oresat-3dmodels/ABS07-32.768KHZ-T--3DModel-STEP-400430.STEP"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz -90 -0 -0)
+		)
+	)
+)
